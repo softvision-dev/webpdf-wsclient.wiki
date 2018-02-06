@@ -9,8 +9,8 @@ The SessionFactory offers a method to create a secure HTTPS Session via the "TLS
  try (RestSession session = SessionFactory.createInstance(
         WebServiceProtocol.REST,
         new URL("https://localhost:8443/webPDF"),
-        context)
-     ) {
+        context
+     )) {
     session.login();
     executeConverter(session);
  }
