@@ -6,7 +6,10 @@ Further we want to provide two simple usage examples for the wsclient library:
 
 ### Usage with REST
  ```java
- try(Session session= SessionFactory.createInstance(WebServiceProtocol.REST,new URL("http://localhost:8080/webPDF/"))){
+ try(Session session= SessionFactory.createInstance(
+       WebServiceProtocol.REST,
+       new URL("http://localhost:8080/webPDF/")
+    )){
     ConverterRestWebService webService = WebServiceFactory.createInstance(session, WebServiceType.CONVERTER);
  
     File file = new File("./files/lorem-ipsum.docx");
