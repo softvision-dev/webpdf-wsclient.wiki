@@ -6,11 +6,13 @@ Further we want to provide two simple usage examples for the wsclient library:
 
 ### Usage with REST
  ```java
- try(Session session= SessionFactory.createInstance(
+ try (Session session= SessionFactory.createInstance(
        WebServiceProtocol.REST,
        new URL("http://localhost:8080/webPDF/")
-    )){
-    ConverterRestWebService webService = WebServiceFactory.createInstance(session, WebServiceType.CONVERTER);
+     )){
+    ConverterRestWebService webService = WebServiceFactory.createInstance(
+       session, WebServiceType.CONVERTER
+    );
  
     File file = new File("./files/lorem-ipsum.docx");
     File fileOut = new File("./result/converter_rest.pdf");
@@ -33,8 +35,13 @@ Further we want to provide two simple usage examples for the wsclient library:
  
 ### Usage with SOAP
  ```java
- try (Session session = SessionFactory.createInstance(WebServiceProtocol.SOAP, new URL("http://localhost:8080/webPDF/"))) {
-    ConverterWebService webService = WebServiceFactory.createInstance(session, WebServiceType.CONVERTER);
+ try (Session session = SessionFactory.createInstance(
+        WebServiceProtocol.SOAP,
+        new URL("http://localhost:8080/webPDF/")
+     )) {
+    ConverterWebService webService = WebServiceFactory.createInstance(
+       session, WebServiceType.CONVERTER
+    );
         
     File file = new File("./files/lorem-ipsum.docx");
     File fileOut = new File("./result/converter_soap.pdf");
