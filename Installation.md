@@ -1,4 +1,3 @@
-## Installation
 You can clone this repository with 'Git' to your local system. Another way to use this library without using 'Git' is to download the zip file containing the current version (using the following link or by clicking the "Download ZIP" button on the repo page).
 
 [Download the library as ZIP](https://github.com/softvision-dev/webpdf-wsclient/archive/master.zip)
