@@ -35,13 +35,13 @@ try (Session session = SessionFactory.createInstance(
    // Execute the webservice call and download the result to the target file
    webService.process();
 } catch (ResultException e){
-    // When encountering a ResultException you can retrieve the error code like this:
-    String resultMessage = e.getResult().getMessage(); 
-    int errorCode = e.getResult().getCode());
-    ...
- } catch (IOException e) {
-    ...
- }
+   // When encountering a ResultException you can retrieve the error code like this:
+   String resultMessage = e.getResult().getMessage(); 
+   int errorCode = e.getResult().getCode());
+   ...
+} catch (IOException e) {
+   ...
+}
 ``` 
 
 ### Usage with REST
