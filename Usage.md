@@ -30,7 +30,9 @@ try (Session session = SessionFactory.createInstance(
    webService.getOperation().setPdfa(new PdfaType());
    webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
    webService.getOperation().getPdfa().getConvert().setLevel("3b");
-   webService.getOperation().getPdfa().getConvert().setErrorReport(PdfaErrorReportType.MESSAGE);
+   webService.getOperation().getPdfa().getConvert().setErrorReport(
+      PdfaErrorReportType.MESSAGE
+   );
    
    // Execute the webservice call and download the result to the target file
    webService.process();
@@ -57,7 +59,7 @@ try ( RestSession session= SessionFactory.createInstance(
    
    // Connect to the server
    session.login();
-   // Upload the source file to the Server and receive a reference to the uploaded document
+   // Upload the source file to the Server and receive a reference to the document
    RestDocument sourceDocument = session.getDocumentManager().uploadDocument(source);
    
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
@@ -75,7 +77,9 @@ try ( RestSession session= SessionFactory.createInstance(
    webService.getOperation().setPdfa(new PdfaType());
    webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
    webService.getOperation().getPdfa().getConvert().setLevel("3b");
-   webService.getOperation().getPdfa().getConvert().setErrorReport(PdfaErrorReportType.MESSAGE);
+   webService.getOperation().getPdfa().getConvert().setErrorReport(
+      PdfaErrorReportType.MESSAGE
+   );
    
    // Execute the webservice call and receive a reference to the result document
    RestDocument resultDocument = webService.process();
