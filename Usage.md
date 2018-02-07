@@ -6,7 +6,7 @@ Further we want to provide two simple usage examples for the wsclient library:
 
 ### Usage with SOAP
 ```java
-// Prepare the session by selecting the webPDF SOAP interface (remember to close sessions after you are done)
+// Prepare the session by selecting the webPDF SOAP interface
 try (Session session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
      new URL("http://localhost:8080/webPDF/")
@@ -46,7 +46,7 @@ try (Session session = SessionFactory.createInstance(
 
 ### Usage with REST
 ```java
-// Prepare the session by selecting the webPDF REST interface (remember to close sessions after you are done)
+// Prepare the session by selecting the webPDF REST interface
 try ( RestSession session= SessionFactory.createInstance(
      WebServiceProtocol.REST,
      new URL("http://localhost:8080/webPDF/")
