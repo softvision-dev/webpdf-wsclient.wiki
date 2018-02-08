@@ -18,4 +18,6 @@ The integration tests will attempt to connect to:
    - has an active HTTP "connector" at port 8080
    - has an active HTTPS "connector" at port 8443
 
+For this reason the integration tests require an active internet connection, and a local webPDF installation plus appropriately configured connectors for the latter one.
+
 You can find help concerning the SSL configuration here: [SSL Configuration](https://www.webpdf.de/fileadmin/user_upload/softvision.de/files/products/webpdf/help/enu/server_security_ssl.htm)
