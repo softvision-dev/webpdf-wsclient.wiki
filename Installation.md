@@ -12,6 +12,10 @@ This project uses Maven as it's Build-Management-Tool. To produce all necessary 
 ### Testing the project
 The Maven Build lifecycle, will also cause the execution of some basic unit tests, which will check the proper functionality of all classes contained in this library.
 To test the client-server communication with the webPDF server itself, you will have to activate the maven "integration" profile, which will cause the execution of extended integration tests during the "test" phase.
-The integration tests require a running instance of the webPDF server with an activated SSL "connector" (https). 
-For a proper execution of the integration tests, the insecure http "connector" must be activated as well.
+The integration tests will attempt to connect to:
+1. The public [webPDF demo portal](http://portal.webpdf.de/webPDF) via HTTP and HTTPS.
+2. A webPDF server running at localhost [http://localhost:8080/webPDF](http://localhost:8080/webPDF) which:
+   - has an active HTTP "connector" at port 8080
+   - has an active HTTPS "connector" at port 8443
+
 You can find help concerning the SSL configuration here: [SSL Configuration](https://www.webpdf.de/fileadmin/user_upload/softvision.de/files/products/webpdf/help/enu/server_security_ssl.htm)
