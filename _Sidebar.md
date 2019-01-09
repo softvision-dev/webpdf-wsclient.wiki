@@ -4,5 +4,5 @@
    - [SSL/TLS Configuration](https://github.com/softvision-dev/webpdf-wsclient/wiki/SSL-TLS-Configuration)
    - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Error-Codes)
    - [External dependencies](https://github.com/softvision-dev/webpdf-wsclient/wiki/External-dependencies)
-   - [Source Code](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source_Code)
+   - [Source Code](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source-Code)
    - [License](https://github.com/softvision-dev/webpdf-wsclient/wiki/License)
