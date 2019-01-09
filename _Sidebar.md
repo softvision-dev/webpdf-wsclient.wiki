@@ -1,4 +1,5 @@
 - [User Guide](https://github.com/softvision-dev/webpdf-wsclient/wiki)
+   - [Download and Installation](https://github.com/softvision-dev/webpdf-wsclient/wiki/Download_and_installation)
    - [Installation](https://github.com/softvision-dev/webpdf-wsclient/wiki/Installation)
    - [Usage](https://github.com/softvision-dev/webpdf-wsclient/wiki/Usage)
    - [SSL/TLS Configuration](https://github.com/softvision-dev/webpdf-wsclient/wiki/SSL-TLS-Configuration)
