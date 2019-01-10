@@ -9,6 +9,3 @@ Add a dependency to your project.
   <version>1.0.0</version>
 </dependency>
 ```
-
-## Gradle
-Not supported at the moment
