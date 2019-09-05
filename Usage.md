@@ -97,3 +97,10 @@ try ( RestSession session= SessionFactory.createInstance(
    ...
 }
 ```
+
+## Versions 1.0.1
+Be aware, that with the update to version 2.0.0 some parameters have been replaced with proper enumeration types. For example in prior versions such as 1.0.1, the PdfaLevelType would have been set using:
+```java
+   webService.getOperation().getPdfa().getConvert().setLevel("3b");
+```
+Which is, beginning with version 2.0.0, no longer supported.
