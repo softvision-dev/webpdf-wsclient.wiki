@@ -29,7 +29,7 @@ try (Session session = SessionFactory.createInstance(
    
    webService.getOperation().setPdfa(new PdfaType());
    webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
-   webService.getOperation().getPdfa().getConvert().setLevel("3b");
+   webService.getOperation().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
    webService.getOperation().getPdfa().getConvert().setErrorReport(
       PdfaErrorReportType.MESSAGE
    );
@@ -76,7 +76,7 @@ try ( RestSession session= SessionFactory.createInstance(
    
    webService.getOperation().setPdfa(new PdfaType());
    webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
-   webService.getOperation().getPdfa().getConvert().setLevel("3b");
+   webService.getOperation().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
    webService.getOperation().getPdfa().getConvert().setErrorReport(
       PdfaErrorReportType.MESSAGE
    );
