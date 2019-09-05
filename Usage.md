@@ -103,4 +103,4 @@ Be aware, that with the update to version 2.0.0 some parameters have been replac
 ```java
    webService.getOperation().getPdfa().getConvert().setLevel("3b");
 ```
-Which is, beginning with version 2.0.0, no longer supported.
+Which is no longer supported.
