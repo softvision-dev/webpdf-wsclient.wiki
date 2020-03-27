@@ -23,7 +23,7 @@ try (Session session = SessionFactory.createInstance(
 try ( RestSession session= SessionFactory.createInstance(
      WebServiceProtocol.REST,
      new URL("http://localhost:8080/webPDF/")
-    )){
+   )){
    // Select the proxy server via hostname and port
    session.setProxy(new ProxyConfiguration("localhost", 8888));
    ...
