@@ -5,3 +5,4 @@
    - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Error-Codes)
    - [Source code](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source-Code)
    - [External dependencies](https://github.com/softvision-dev/webpdf-wsclient/wiki/External-dependencies)
+   - [Client side proxy](https://github.com/softvision-dev/webpdf-wsclient/wiki/External-dependencies)
