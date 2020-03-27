@@ -1,6 +1,6 @@
 - [User Guide](https://github.com/softvision-dev/webpdf-wsclient/wiki)
    - [Download](https://github.com/softvision-dev/webpdf-wsclient/wiki/Download)
-   - [Usage](https://github.com/softvision-dev/webpdf-wsclient/wiki/Usage)
+      - [Usage](https://github.com/softvision-dev/webpdf-wsclient/wiki/Usage)
    - [Client side proxy](https://github.com/softvision-dev/webpdf-wsclient/wiki/Client-side-proxy)
    - [SSL/TLS Configuration](https://github.com/softvision-dev/webpdf-wsclient/wiki/SSL-TLS-Configuration)
    - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Error-Codes)
