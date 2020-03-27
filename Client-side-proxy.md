@@ -1,6 +1,6 @@
 Beginning with version 2.0.1 you can route your requests through a client side proxy, by setting a ProxyConfiguration object for your active REST or SOAP session. (providing the proxy's hostname and port)
 
-##Usage for SOAP
+## Usage for SOAP
 ```java
 // Prepare the session by selecting the webPDF SOAP interface
 try (Session session = SessionFactory.createInstance(
@@ -20,7 +20,7 @@ try (Session session = SessionFactory.createInstance(
 }
 ```
 
-##Usage for REST
+## Usage for REST
 ```java
 // Prepare the session by selecting the webPDF REST interface
 try ( RestSession session= SessionFactory.createInstance(
