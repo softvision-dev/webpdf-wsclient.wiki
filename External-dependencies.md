@@ -3,7 +3,7 @@
 [openapi.generator.maven.plugin](https://mvnrepository.com/artifact/org.openapitools/openapi-generator-maven-plugin)
 [jaxb.maven.plugin](https://mvnrepository.com/artifact/com.evolvedbinary.maven.mojohaus/jaxb-maven-plugin)
 
-#Dependencies
+#Dependencies:
 [jetbrains.annotations](https://mvnrepository.com/artifact/org.jetbrains/annotations)
 [httpcomponents.httpclient](https://mvnrepository.com/artifact/org.apache.httpcomponents.client5/httpclient5)
 [commons.io](https://mvnrepository.com/artifact/commons-io/commons-io)
@@ -18,7 +18,7 @@
 [jaxb2.basics](https://github.com/highsource/jaxb2-basics)
 [jaxb2.basics.annotate](https://mvnrepository.com/artifact/org.jvnet.jaxb2_commons/jaxb2-basics-annotate)
 
-# Test dependencies
+# Test dependencies:
 [junit.jupiter.params](https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-params)
 [junit.jupiter.engine](https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine)
 [microsoft.azure.msal4j](https://mvnrepository.com/artifact/com.microsoft.azure/msal4j)
