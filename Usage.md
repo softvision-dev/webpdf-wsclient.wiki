@@ -54,7 +54,7 @@ try (Session<SoapDocument> session = SessionFactory.createInstance(
 // Prepare the session by selecting the webPDF REST interface
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
-     testServer.getServer(ServerType.LOCAL)
+     new URL("http://localhost:8080/webPDF/")
    )) {   
    // Connect to the server
    session.login();
