@@ -7,7 +7,8 @@ Further we want to provide two simple usage examples for the wsclient library:
 ### Usage with SOAP
 ```java
 // Prepare the session by selecting the webPDF SOAP interface
-try (Session<SoapDocument> session = SessionFactory.createInstance(WebServiceProtocol.SOAP,
+try (Session<SoapDocument> session = SessionFactory.createInstance(
+     WebServiceProtocol.SOAP,
      new URL("http://localhost:8080/webPDF/")
    )) {
    // Select source and target files
