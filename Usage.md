@@ -13,7 +13,8 @@ try (Session<SoapDocument> session = SessionFactory.createInstance(
    )) {   
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
-     session, WebServiceType.CONVERTER
+     session,
+     WebServiceType.CONVERTER
    );
    
    // Make the source and target document known to the prepared webservice call
