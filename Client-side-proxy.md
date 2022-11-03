@@ -5,7 +5,7 @@ The usage is identical for REST and SOAP - hence only a REST usage example shall
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
      new URL("http://localhost:8080/webPDF/")
-    )) {
+)) {
    // Select the proxy server via hostname and port
    session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
    ...
