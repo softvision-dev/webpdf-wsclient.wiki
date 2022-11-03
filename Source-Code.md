@@ -15,7 +15,7 @@ This project uses [Maven](https://maven.apache.org/) as it's build management to
 ## Testing the project
 The Maven build lifecycle, will also cause the execution of some basic unit tests, which will check the proper functionality of all classes contained in this library.
 
-To test the client-server communication with the webPDF server itself, you will have to edit the "config/testConfig.json" accordingly, where you can enable, configure or disable the following extended test groups for execution:
+To test the client-server communication with the webPDF server itself, you will have to edit the "config/testConfig.json" accordingly, that allows you to enable, configure or disable the following extended test groups:
 - integration: Attempt to execute sample requests to the [public webPDF demo server](https://portal.webpdf.de/webPDF/) and a local custom test webPDF Server, that the user provides.
 - oauth: Attempt to authorize with the local custom test webPDF Server using JWT authorization tokens.
 - proxy: Assume a client side proxy to be present and use the provided proxy configuration to execute some tests checking whether the routing works as expected.
