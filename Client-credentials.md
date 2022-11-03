@@ -8,8 +8,14 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
      new URL("http://localhost:8080/webPDF/")
 )) {
-   // Select the proxy server via hostname and port
-   session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
+   // Provide the credentials to your session.
+   UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials(
+     "User123",
+     "password"
+   );
+   session.setCredentials(userCredentials);
+
+   session.login();
    ...
 } catch (ResultException e){
    ...
@@ -24,8 +30,12 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
      new URL("http://localhost:8080/webPDF/")
 )) {
-   // Select the proxy server via hostname and port
-   session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
+   // Provide the credentials to your session.
+   UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials(
+     "User123",
+     "password"
+   );
+   session.setCredentials(userCredentials);
    ...
 } catch (ResultException e){
    ...
