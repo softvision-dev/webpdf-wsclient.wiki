@@ -52,58 +52,50 @@ try (Session<SoapDocument> session = SessionFactory.createInstance(
 ### Usage with REST
 ```java
 // Prepare the session by selecting the webPDF REST interface
-try ( RestSession session= SessionFactory.createInstance(
+try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
-     new URL("http://localhost:8080/webPDF/")
-    )){
-   // Select source and target files
-   File source = new File("./files/lorem-ipsum.docx");
-   File target = new File("./result/converter_soap.pdf");
-   
+     testServer.getServer(ServerType.LOCAL)
+   )) {   
    // Connect to the server
    session.login();
-   // Upload the source file to the Server and receive a reference to the document
-   RestDocument sourceDocument = session.getDocumentManager().uploadDocument(source);
-   
+
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterRestWebService webService = WebServiceFactory.createInstance(
-      session, WebServiceType.CONVERTER
+   ConverterRestWebService<RestDocument> webService = WebServiceFactory.createInstance(
+     session,
+     WebServiceType.CONVERTER
    );
-   
-   // Make the source document known to the prepared webservice call
-   webService.setDocument(sourceDocument);
+
+   // Upload the source file to the Server and receive a reference to the document
+   // and make the source document known to the prepared webservice call
+   File source = new File("./files/lorem-ipsum.docx");
+   webService.setSourceDocument(session.getDocumentManager().uploadDocument(source));
    
    // Parameterize the webservice call
-   webService.getOperation().setPages("1-4");
-   webService.getOperation().setEmbedFonts(true);
+   webService.getOperationParameters().setPages("1-4");
+   webService.getOperationParameters().setEmbedFonts(true);
    
-   webService.getOperation().setPdfa(new PdfaType());
-   webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
-   webService.getOperation().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
-   webService.getOperation().getPdfa().getConvert().setErrorReport(
-      PdfaErrorReportType.MESSAGE
-   );
+   OperationPdfa pdfa = new OperationPdfa();
+   webService.getOperationParameters().setPdfa(pdfa);
+   OperationConvertPdfa convertPdfa = new OperationConvertPdfa();
+   pdfa.setConvert(convertPdfa);
+   convertPdfa.setLevel(OperationConvertPdfa.LevelEnum._3B);
+   convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
    
    // Execute the webservice call and receive a reference to the result document
    RestDocument resultDocument = webService.process();
    
    // Download the result document to your local file system
+   File target = new File("./result/converter_rest.pdf");
    try (FileOutputStream fileOutputStream = new FileOutputStream(target)) {
-      session.getDocumentManager().downloadDocument(resultDocument, fileOutputStream);
+      session.getDocumentManager().downloadDocument(resultDocument.getDocumentId(), fileOutputStream);
    }
 } catch (ResultException e){
    // When encountering a ResultException you can retrieve the error code like this:
    String resultMessage = e.getResult().getMessage(); 
    int errorCode = e.getResult().getCode());
+   Exception actualCause = e.getResult().getException();
    ...
 } catch (IOException e) {
    ...
 }
 ```
-
-## Version 1.0.1
-Be aware, that with the update to version 2.0.0 some parameters have been replaced with proper enumeration types. For example in prior versions such as 1.0.1, the PdfaLevelType would have been set using:
-```java
-   webService.getOperation().getPdfa().getConvert().setLevel("3b");
-```
-Which is no longer supported.
