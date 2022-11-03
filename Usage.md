@@ -4,7 +4,7 @@ You might find our [parameter documentation](https://portal.webpdf.de/webPDF/hel
 
 The following are basic usage examples that call the "Converter" webservice of a webPDF server via SOAP and REST:
 
-### Usage with SOAP
+### Usage via SOAP
 ```java
 // Prepare the session by selecting the webPDF SOAP interface
 try (Session<SoapDocument> session = SessionFactory.createInstance(
@@ -50,7 +50,7 @@ try (Session<SoapDocument> session = SessionFactory.createInstance(
 }
 ``` 
 
-### Usage with REST
+### Usage via REST
 ```java
 // Prepare the session by selecting the webPDF REST interface
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
