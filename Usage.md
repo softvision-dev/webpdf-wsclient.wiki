@@ -1,6 +1,6 @@
 The webPDF server provides a broad palette of webservices - too many to describe the interface for each of them here.
-But you can find a description of all [webservices](https://www.webpdf.de/fileadmin/user_upload/softvision.de/files/products/webpdf/help/enu/webservice_general.htm) in our user manual.
-You might find our [parameter documentation](https://www.webpdf.de/fileadmin/user_upload/softvision.de/files/products/webpdf/help/enu/webservice_parameter.htm) helpful as well. 
+But you can find a description of all [webservices](https://portal.webpdf.de/webPDF/help/doc/en/programming/webservice_general.html) in our user manual.
+You might find our [parameter documentation](https://portal.webpdf.de/webPDF/help/doc/en/openapi.html#tag/converter) helpful as well. 
 
 Further we want to provide two simple usage examples for the wsclient library:
 
