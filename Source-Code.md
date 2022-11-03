@@ -22,6 +22,6 @@ To test the client-server communication with the webPDF server itself, you will 
 
 Make sure, to enter the different configurable options in a manner, that matches your webPDF server configuration, otherwise such Tests should remain disabled, as they must be expected to fail. (e.g. don´t attempt to connect to the server´s HTTPS port, should you not have added such a port to your webPDF server.)
 
-**Be aware:** The OAuth tests assume, that you provide a Azure and Auth0 authorization server for your webPDF test server and matching tokens, that can be used for the tests.
+**Be aware:** The OAuth tests assume, that you configured [Azure aswell as Auth0 authorization](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2.html) for your webPDF test server and can provide matching tokens, that can be used for the tests.
 
 **Also be aware:** As some integration tests attempt to connect to our public demo portal such tests require an active internet connection.
