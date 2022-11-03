@@ -39,7 +39,7 @@ try (Session<SoapDocument> session = SessionFactory.createInstance(
       // your result document - otherwise the webservice call terminates here.
    }
 } catch (ResultException e){
-   // When encountering a ResultException you can retrieve the error code like this:
+   // When encountering a ResultException you can retrieve further information like this:
    String resultMessage = e.getResult().getMessage(); 
    int errorCode = e.getResult().getCode());
    Exception actualCause = e.getResult().getException();
@@ -90,7 +90,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
       session.getDocumentManager().downloadDocument(resultDocument.getDocumentId(), fileOutputStream);
    }
 } catch (ResultException e){
-   // When encountering a ResultException you can retrieve the error code like this:
+   // When encountering a ResultException you can retrieve further information like this:
    String resultMessage = e.getResult().getMessage(); 
    int errorCode = e.getResult().getCode());
    Exception actualCause = e.getResult().getException();
