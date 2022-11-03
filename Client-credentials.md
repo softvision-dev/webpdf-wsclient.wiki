@@ -26,8 +26,8 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 
 ### Usage via SOAP:
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.REST,
+try (SoapSession<SoapDocument>  session = SessionFactory.createInstance(
+     WebServiceProtocol.SOAP,
      new URL("http://localhost:8080/webPDF/")
 )) {
    // Provide the credentials to your session.
