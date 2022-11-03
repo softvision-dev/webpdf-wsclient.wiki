@@ -1,3 +1,3 @@
 Additionally to (or instead of) a user based authentication your webPDF server may accept [OAuth2 authorization tokens](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2.html) to establish the permissions of your session.
 
-Such a token may be requested from an authorization provider (currently the webPDF server supports Azure and Auth0) and may be set for your session as follows:
+Such a token may be requested from an authorization provider (currently the webPDF server supports [Azure](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_azure_ad.html) and [Auth0](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_auth0.html)) and may be set for your session as follows:
