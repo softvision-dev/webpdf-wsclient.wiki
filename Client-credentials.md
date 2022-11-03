@@ -2,7 +2,7 @@ Previous examples - in this wiki - assumed a webPDF server, that allowed for an 
 
 Should the server require a [login via username and password](https://portal.webpdf.de/webPDF/help/doc/en/configuration/configuration_files/configuration_user.html), you can use "credentials" to provide matching authentication material to authorize your current session to access webservices in the name of said user.
 
-# Via REST:
+# Usage via REST:
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
@@ -24,7 +24,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 }
 ```
 
-# Via SOAP:
+# Usage via SOAP:
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
