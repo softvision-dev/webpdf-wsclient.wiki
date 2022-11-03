@@ -3,7 +3,7 @@ When providing a "TLSContext" to the "SessionFactory" you can create a secured H
 **Be aware:** TLS is the official successor of SSL, the webPDF wsclient library only supports the protocol versions:
 - TLSv1, TLSv1.1, TLSv1.2 
  
-Initializing a session´s TLSContext is identical for SOAP and REST (except for the selected WebServiceProtocol), hence only an usage example for REST is provided:
+Initializing a session´s TLSContext is identical for SOAP and REST calls (except for the selected WebServiceProtocol), hence only an usage example for REST is provided:
 ```java
 TLSContext tlsContext = new TLSContext()
    // When setting the following option to true, using self-signed certificates is acceptable to secure the connection.
