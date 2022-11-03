@@ -1,4 +1,6 @@
-Beginning with version 2.0.1 you can route your requests through a client side proxy, by setting a ProxyConfiguration object for your active REST or SOAP session. (providing the proxy server's hostname and port)
+To route your requests through a client side proxy, you can set a "ProxyConfiguration" for your active REST or SOAP session by providing the proxy server´s hostname and port.
+
+The usage is identical for REST and SOAP - hence only a REST usage example shall be provided:
 
 ## Usage for SOAP
 ```java
