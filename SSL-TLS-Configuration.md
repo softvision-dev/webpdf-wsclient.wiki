@@ -1,4 +1,5 @@
-The SessionFactory offers a method to create a secure HTTPS Session via the "TLSContext" class. TLS is the official successor of SSL and the webPDF wsclient library does only support the protocol versions:
+When providing a "TLSContext" to the "SessionFactory" you can create a secured HTTPS session. 
+**Be aware:** TLS is the official successor of SSL, the webPDF wsclient library only supports the protocol versions:
 - TLSv1, TLSv1.1, TLSv1.2 
  
 ```java
