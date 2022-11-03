@@ -3,7 +3,7 @@
    - [Usage](https://github.com/softvision-dev/webpdf-wsclient/wiki/Usage)
       - [SSL/TLS Configuration](https://github.com/softvision-dev/webpdf-wsclient/wiki/SSL-TLS-Configuration)
       - [Client side proxy](https://github.com/softvision-dev/webpdf-wsclient/wiki/Client-side-proxy)
-      - [Client credentials](https://github.com/softvision-dev/webpdf-wsclient/wiki/Client-credentials)
+      - [Client username-password credentials](https://github.com/softvision-dev/webpdf-wsclient/wiki/Client-credentials)
       - [OAuth2 authorization](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2)
    - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Error-Codes)
    - [Source code](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source-Code)
