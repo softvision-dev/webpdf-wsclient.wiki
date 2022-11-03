@@ -20,6 +20,6 @@ To test the client-server communication with the webPDF server itself, you will 
 - oauth: Attempt to authorize with the local custom test webPDF Server using JWT authorization tokens.
 - proxy: Assume a client side proxy to be present and use the provided proxy configuration to execute some tests checking whether the routing works as expected.
 
-Make sure, to enter the different configurable options in manner, that matches your webPDF server configuration, otherwise such Tests should remain disabled, as they must be expected to fail. (e.g. don´t attempt to connect to the server´s HTTPS port, should you not have added such a port to your webPDF server.)
+Make sure, to enter the different configurable options in a manner, that matches your webPDF server configuration, otherwise such Tests should remain disabled, as they must be expected to fail. (e.g. don´t attempt to connect to the server´s HTTPS port, should you not have added such a port to your webPDF server.)
 
 **Also be aware:** As some integration tests attempt to connect to our public demo portal such tests require an active internet connection.
