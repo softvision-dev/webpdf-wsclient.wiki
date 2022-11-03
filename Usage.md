@@ -4,52 +4,6 @@ You might find our [parameter documentation](https://portal.webpdf.de/webPDF/hel
 
 The following are basic usage examples that call the "Converter" webservice of a webPDF server via SOAP and REST:
 
-### Usage via SOAP
-```java
-// Prepare the session by selecting the webPDF SOAP interface
-try (Session<SoapDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.SOAP,
-     new URL("http://localhost:8080/webPDF/")
-   )) {   
-   // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
-     session,
-     WebServiceType.CONVERTER
-   );
-   
-   // Make the source and target document known to the prepared webservice call
-   File source = new File("./files/lorem-ipsum.docx");
-   File target = new File("./result/converter_soap.pdf");
-   webService.setSourceDocument(new SoapWebServiceDocument(source.toURI(), target));
-   
-   // Parameterize the webservice call
-   webService.getOperationParameters().setPages("1-4");
-   webService.getOperationParameters().setEmbedFonts(true);
-   
-   webService.getOperationParameters().setPdfa(new PdfaType());
-   webService.getOperationParameters().getPdfa().setConvert(new PdfaType.Convert());
-   webService.getOperationParameters().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
-   webService.getOperationParameters().getPdfa().getConvert().setErrorReport(
-      PdfaErrorReportType.MESSAGE
-   );
-   
-   // Execute the webservice call and download the result to the target file
-   try (SoapDocument soapDocument = webService.process()) {
-      // After calling "process" The file "target" should contain the resulting document.
-      // You can use the "SoapDocument" handle to request further information concerning
-      // your result document - otherwise the webservice call terminates here.
-   }
-} catch (ResultException e){
-   // When encountering a ResultException you can retrieve further information like this:
-   String resultMessage = e.getResult().getMessage(); 
-   int errorCode = e.getResult().getCode());
-   Exception actualCause = e.getResult().getException();
-   ...
-} catch (IOException e) {
-   ...
-}
-``` 
-
 ### Usage via REST
 ```java
 // Prepare the session by selecting the webPDF REST interface
@@ -100,3 +54,49 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
    ...
 }
 ```
+
+### Usage via SOAP
+```java
+// Prepare the session by selecting the webPDF SOAP interface
+try (Session<SoapDocument> session = SessionFactory.createInstance(
+     WebServiceProtocol.SOAP,
+     new URL("http://localhost:8080/webPDF/")
+   )) {   
+   // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
+   ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
+     session,
+     WebServiceType.CONVERTER
+   );
+   
+   // Make the source and target document known to the prepared webservice call
+   File source = new File("./files/lorem-ipsum.docx");
+   File target = new File("./result/converter_soap.pdf");
+   webService.setSourceDocument(new SoapWebServiceDocument(source.toURI(), target));
+   
+   // Parameterize the webservice call
+   webService.getOperationParameters().setPages("1-4");
+   webService.getOperationParameters().setEmbedFonts(true);
+   
+   webService.getOperationParameters().setPdfa(new PdfaType());
+   webService.getOperationParameters().getPdfa().setConvert(new PdfaType.Convert());
+   webService.getOperationParameters().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
+   webService.getOperationParameters().getPdfa().getConvert().setErrorReport(
+      PdfaErrorReportType.MESSAGE
+   );
+   
+   // Execute the webservice call and download the result to the target file
+   try (SoapDocument soapDocument = webService.process()) {
+      // After calling "process" The file "target" should contain the resulting document.
+      // You can use the "SoapDocument" handle to request further information concerning
+      // your result document - otherwise the webservice call terminates here.
+   }
+} catch (ResultException e){
+   // When encountering a ResultException you can retrieve further information like this:
+   String resultMessage = e.getResult().getMessage(); 
+   int errorCode = e.getResult().getCode());
+   Exception actualCause = e.getResult().getException();
+   ...
+} catch (IOException e) {
+   ...
+}
+``` 
