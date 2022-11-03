@@ -7,8 +7,7 @@ Further we want to provide two simple usage examples for the wsclient library:
 ### Usage with SOAP
 ```java
 // Prepare the session by selecting the webPDF SOAP interface
-try (Session session = SessionFactory.createInstance(
-     WebServiceProtocol.SOAP,
+try (Session<SoapDocument> session = SessionFactory.createInstance(WebServiceProtocol.SOAP,
      new URL("http://localhost:8080/webPDF/")
    )) {
    // Select source and target files
@@ -16,12 +15,12 @@ try (Session session = SessionFactory.createInstance(
    File target = new File("./result/converter_soap.pdf");
    
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterWebService webService = WebServiceFactory.createInstance(
-      session, WebServiceType.CONVERTER
+   ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
+     session, WebServiceType.CONVERTER
    );
    
    // Make the source and target document known to the prepared webservice call
-   webService.setDocument(new SoapDocument(source.toURI(), target));
+   webService.setSourceDocument(new SoapWebServiceDocument(source.toURI(), target));
    
    // Parameterize the webservice call
    webService.getOperation().setPages("1-4");
@@ -35,11 +34,16 @@ try (Session session = SessionFactory.createInstance(
    );
    
    // Execute the webservice call and download the result to the target file
-   webService.process();
+   try (SoapDocument soapDocument = webService.process()) {
+      // After calling "process" The file "target" should contain the resulting document.
+      // You can use the "SoapDocument" handle to request further information concerning
+      // your result document - otherwise the webservice call terminates here.
+   }
 } catch (ResultException e){
    // When encountering a ResultException you can retrieve the error code like this:
    String resultMessage = e.getResult().getMessage(); 
    int errorCode = e.getResult().getCode());
+   Exception actualCause = e.getResult().getException();
    ...
 } catch (IOException e) {
    ...
