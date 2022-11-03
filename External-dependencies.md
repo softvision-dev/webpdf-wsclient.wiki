@@ -1,7 +1,7 @@
 # Plugins:
 
 - [nexus-staging-maven-plugin 1.6.8](https://mvnrepository.com/artifact/org.sonatype.plugins/nexus-staging-maven-plugin)
-- [openapi-generator-maven-plugin 6.2.0](https://mvnrepository.com/artifact/org.openapitools/openapi-generator-maven-plugin)
+- [openapi-generator-maven-plugin 6.2.1](https://mvnrepository.com/artifact/org.openapitools/openapi-generator-maven-plugin)
 - [jaxb-maven-plugin 3.1.0-SNAPSHOT](https://mvnrepository.com/artifact/com.evolvedbinary.maven.mojohaus/jaxb-maven-plugin)
 
 # Dependencies:
