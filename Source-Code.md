@@ -24,6 +24,8 @@ Make sure, to enter the different configurable options in a manner, that matches
 
 Also: Once enabled the tests expect, that you provide valid selections for all predefined attributes without fail.
 
+**Recommendation:** All extended test groups are mostly intended for usage during the integration testing of this library on our side. It is recommended to **not** enable those test.
+
 **Be aware:** The OAuth tests assume, that you configured [Azure aswell as Auth0 authorization](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2.html) for your webPDF test server and can provide matching tokens, that can be used.
 
 **Also be aware:** As some integration tests attempt to connect to our public demo portal such tests require an active internet connection.
