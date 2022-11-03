@@ -10,27 +10,25 @@ Further we want to provide two simple usage examples for the wsclient library:
 try (Session<SoapDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
      new URL("http://localhost:8080/webPDF/")
-   )) {
-   // Select source and target files
-   File source = new File("./files/lorem-ipsum.docx");
-   File target = new File("./result/converter_soap.pdf");
-   
+   )) {   
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
      session, WebServiceType.CONVERTER
    );
    
    // Make the source and target document known to the prepared webservice call
+   File source = new File("./files/lorem-ipsum.docx");
+   File target = new File("./result/converter_soap.pdf");
    webService.setSourceDocument(new SoapWebServiceDocument(source.toURI(), target));
    
    // Parameterize the webservice call
-   webService.getOperation().setPages("1-4");
-   webService.getOperation().setEmbedFonts(true);
+   webService.getOperationParameters().setPages("1-4");
+   webService.getOperationParameters().setEmbedFonts(true);
    
-   webService.getOperation().setPdfa(new PdfaType());
-   webService.getOperation().getPdfa().setConvert(new PdfaType.Convert());
-   webService.getOperation().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
-   webService.getOperation().getPdfa().getConvert().setErrorReport(
+   webService.getOperationParameters().setPdfa(new PdfaType());
+   webService.getOperationParameters().getPdfa().setConvert(new PdfaType.Convert());
+   webService.getOperationParameters().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
+   webService.getOperationParameters().getPdfa().getConvert().setErrorReport(
       PdfaErrorReportType.MESSAGE
    );
    
