@@ -2,42 +2,52 @@ The webPDF [error codes](https://www.webpdf.de/fileadmin/user_upload/softvision.
 
 Following is a list of the various possible error codes.
 
-**UNKNOWN_EXCEPTION -1:** Unknown problem. Please contact Support.
+**NONE 0:** No error has occurred, the webservice executed successfully.
 
-**UNKNOWN_WEBSERVICE_PROTOCOL -2:** The Selected webservice protocol is not known. 
+**UNKNOWN_EXCEPTION -1:** An unexpected Exception has occurred, the wsclient does not define a matching fallback behaviour for the situation.
 
-**UNKNOWN_WEBSERVICE_TYPE -3:** The selected webservice type is not known.
+**UNKNOWN_WEBSERVICE_PROTOCOL -2:** The selected webservice protocol is unknown, currently only SOAP or REST are supported.
 
-**INVALID_WEBSERVICE_URL -4:** The given URL does not point to a webPDF webservice.
+**UNKNOWN_WEBSERVICE_TYPE -3:** The selected webservice type is unknown, the wsclient ist not prepared to execute requests to that endpoint. Possibly the selected wsclient version does not match that of your webPDF server?
 
-**INVALID_FILE_SOURCE -5:** The referenced file source is invalid.
+**INVALID_WEBSERVICE_URL -4:** The selected URL does not point to a valid webPDF webservice, please check the given server location and whether the server is running.
 
-**INVALID_OPERATION_DATA -6:** The given operation parameters are invalid.
+**INVALID_FILE_SOURCE -5:** The selected file resource could not be read, please check whether it exists and is accessible.
 
-**INVALID_DOCUMENT -7:** Resolving the document reference failed.
+**INVALID_OPERATION_DATA -6:** The operation data could not be translated to a valid request. Check whether you are using the parameters correctly.
 
-**NO_OPERATION_DATA -8:** No operation data have been given.
+**INVALID_DOCUMENT -7:** The selected document/documentID is not known to the document manager, try uploading the document first.
 
-**NO_DOCUMENT -9:** No document reference has been given.
+**NO_OPERATION_DATA -8:** No operation data has been provided for the webservice call, try setting the required parameters first.
 
-**INVALID_URL -30:** The given server URL is invalid.
+**NO_DOCUMENT -9:** No document has been selected to execute the operation for.
 
-**HTTP_IO_ERROR -31:** The HTTP request to the webPDF server failed.
+**INVALID_HISTORY_DATA -10:** History data could not be found for the given document/documentID, try uploading the document first and check whether your webPDF server is running and reachable.,
 
-**HTTPS_IO_ERROR -32:** The HTTPS request to the webPDF server failed.
+**INVALID_WEBSERVICE_SESSION -11:** Creating a SOAP or REST session failed for the given parameters and server configuration. check whether your webPDF server is running and reachable.
 
-**HTTP_EMPTY_ENTITY -33:** The server's response is invalid.
+**INVALID_URL -30:** The given URL (or URI) is not well-formed and does not point to a valid resource.
 
-**HTTP_CUSTOM_ERROR -34:** The server's response could not be read.
+**HTTP_IO_ERROR -31:** An error has occurred, while processing your HTTP request.
 
-**UNKNOWN_HTTP_METHOD -35:** The server does not offer access via the selected HTTP method.
+**HTTPS_IO_ERROR -32:** An error has occurred, while processing your HTTPS request.
 
-**SESSION_CREATE -36:** The session creation failed.
+**HTTP_EMPTY_ENTITY -33:** The request failed unexpectedly. The server´s response is empty.
 
-**TO_XML -37:** The given data container could not be translated to XML.
+**HTTP_CUSTOM_ERROR -34:** The response is not as expected, it may contain an error description.
 
-**WSDL_INVALID_FILE -50:** The given file does not contain a valid WSDL structure.
+**UNKNOWN_HTTP_METHOD -35:** The used HTTP method is unknown. The currently supported HTTP methods are GET, PUT, POST and DELETE.
 
-**WSDL_INVALID_URL -51:** The given URL does not contain a valid WSDL structure.
+**SESSION_CREATE -36:** Executing the operation failed, a valid session could not be created.
 
-**SOAP_EXECUTION -52:** The execution of the SOAP request failed.
+**TO_XML_JSON -37:** A JSON structure could not be translated to valid XML/JSON.
+
+**FORBIDDEN_TOKEN_REFRESH -40:** It is only allowed to refresh webPDF server SessionTokens in this way.
+
+**WSDL_INVALID_FILE -50:** The server´s WSDL could not be downloaded, please check, if the server is running and accessible.
+
+**WSDL_INVALID_URL -51:** The WSDL URL did not point to a valid resource, please check your server configuration and whether the webPDF server is running and accessible.
+
+**SOAP_EXECUTION -52:** The server returned a webPDF error code for the executed SOAP operation, the exact server side failure cause should be contained.
+
+**REST_EXECUTION -53:** The server returned a webPDF error code for the executed REST operation, the exact server side failure cause should be contained.
