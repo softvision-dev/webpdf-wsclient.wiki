@@ -23,5 +23,9 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
      tlsContext
 )) {
    ...
+} catch (ResultException e){
+   ...
+} catch (IOException e) {
+   ...
 }
 ``` 
