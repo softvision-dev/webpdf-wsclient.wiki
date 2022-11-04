@@ -6,7 +6,7 @@ Such a token may be requested from an authorization provider (currently the webP
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
-     new URL("https://localhost:8080/webPDF")
+     new URL("http://localhost:8080/webPDF")
 )) {
    // For a Rest Session the OAuth2 token is set during login.
    // If you already have such a token, you can provide it here,
@@ -42,7 +42,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
-     new URL("https://localhost:8080/webPDF")
+     new URL("http://localhost:8080/webPDF")
 )) {
    // For a Rest Session the OAuth2 token is set during login.
    // If you already have such a token, you can provide it here,
@@ -73,7 +73,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 ```java
 try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
-     new URL("https://localhost:8080/webPDF")
+     new URL("http://localhost:8080/webPDF")
 )) {
    // Similar to user-password credentials the OAuth2 token is set as the credentials of a SOAP session.
    // If you already have such a token, you can provide it here,
@@ -109,7 +109,7 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
 ```java
 try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
-     new URL("https://localhost:8080/webPDF")
+     new URL("http://localhost:8080/webPDF")
 )) {
    // Similar to user-password credentials the OAuth2 token is set as the credentials of a SOAP session.
    // If you already have such a token, you can provide it here,
