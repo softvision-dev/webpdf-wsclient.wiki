@@ -31,6 +31,10 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
       }
    );
    ...
+} catch (ResultException e){
+   ...
+} catch (IOException e) {
+   ...
 }
 ```
 
@@ -57,6 +61,10 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
          return new OAuthToken(tokenRequest.execute().getAccessToken());
       }
    );
+   ...
+} catch (ResultException e){
+   ...
+} catch (IOException e) {
    ...
 }
 ```
@@ -91,6 +99,11 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
       }
    );
    ...
+} catch (ResultException e){
+   ...
+} catch (IOException e) {
+   ...
+}
 ```
 
 ### SOAP - Auth0 - using the [auth0](https://mvnrepository.com/artifact/com.auth0/auth0) library
@@ -118,4 +131,9 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
       }
    );
    ...
+} catch (ResultException e){
+   ...
+} catch (IOException e) {
+   ...
+}
 ```
