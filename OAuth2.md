@@ -75,8 +75,7 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
      new URL("https://localhost:8080/webPDF")
 )) {
-   // Similar to user-password credentials the OAuth token is set as
-   // the credentials of a SOAP session.
+   // Similar to user-password credentials the OAuth token is set as the credentials of a SOAP session.
    // If you already have such a token, you can provide it here,
    // otherwise you may define a token provider:
    session.setCredentials(
@@ -112,8 +111,7 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
      new URL("https://localhost:8080/webPDF")
 )) {
-   // Similar to user-password credentials the OAuth token is set as
-   // the credentials of a SOAP session.
+   // Similar to user-password credentials the OAuth token is set as the credentials of a SOAP session.
    // If you already have such a token, you can provide it here,
    // otherwise you may define a token provider:
    session.setCredentials(
