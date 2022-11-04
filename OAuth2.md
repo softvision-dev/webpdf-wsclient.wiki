@@ -17,11 +17,12 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
          // Request an access token from the Azure authorization provider:
          ConfidentialClientApplication app = ConfidentialClientApplication.builder(
             "The ID of the client to authorize",
-            ClientCredentialFactory.createFromSecret("The client secret"))
-               .authority("URL of the authority to request authorization from.")
-               .build();
-            ClientCredentialParameters clientCredentialParam = ClientCredentialParameters.builder(
-               Collections.singleton("The scope to claim authorization for.")
+            ClientCredentialFactory.createFromSecret("The client secret")
+         )
+            .authority("URL of the authority to request authorization from.")
+            .build();
+         ClientCredentialParameters clientCredentialParam = ClientCredentialParameters.builder(
+            Collections.singleton("The scope to claim authorization for.")
          ).build();
          CompletableFuture<IAuthenticationResult> future = app.acquireToken(clientCredentialParam);
          IAuthenticationResult authenticationResult = future.get());
@@ -76,11 +77,12 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(
          // Request an access token from the Azure authorization provider:
          ConfidentialClientApplication app = ConfidentialClientApplication.builder(
             "The ID of the client to authorize",
-            ClientCredentialFactory.createFromSecret("The client secret"))
-               .authority("URL of the authority to request authorization from.")
-               .build();
-            ClientCredentialParameters clientCredentialParam = ClientCredentialParameters.builder(
-               Collections.singleton("The scope to claim authorization for.")
+            ClientCredentialFactory.createFromSecret("The client secret")
+         )
+            .authority("URL of the authority to request authorization from.")
+            .build();
+         ClientCredentialParameters clientCredentialParam = ClientCredentialParameters.builder(
+            Collections.singleton("The scope to claim authorization for.")
          ).build();
          CompletableFuture<IAuthenticationResult> future = app.acquireToken(clientCredentialParam);
          IAuthenticationResult authenticationResult = future.get());
