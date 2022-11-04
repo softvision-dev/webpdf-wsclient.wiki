@@ -42,7 +42,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
    // Download the result document to your local file system
    File target = new File("./result/converter_rest.pdf");
    try (FileOutputStream fileOutputStream = new FileOutputStream(target)) {
-      session.getDocumentManager().downloadDocument(resultDocument.getDocumentId(), fileOutputStream);
+      session.getDocumentManager().downloadDocument(resultDocument, fileOutputStream);
    }
 } catch (ResultException e){
    // When encountering a ResultException you can retrieve further information like this:
