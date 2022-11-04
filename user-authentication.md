@@ -2,7 +2,7 @@ Previous examples - in this wiki - assumed a webPDF server, that allowed anonymo
 
 Should the server require a [login via username and password](https://portal.webpdf.de/webPDF/help/doc/en/configuration/configuration_files/configuration_user.html), you must use "UsernamePasswordCredentials" to provide matching authentication material, to authorize your current session.
 
-### Usage via REST:
+### Usage via REST
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
@@ -24,7 +24,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 }
 ```
 
-### Usage via SOAP:
+### Usage via SOAP
 ```java
 try (SoapSession<SoapDocument>  session = SessionFactory.createInstance(
      WebServiceProtocol.SOAP,
