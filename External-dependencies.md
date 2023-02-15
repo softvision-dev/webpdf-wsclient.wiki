@@ -38,4 +38,4 @@
 - [junit-jupiter-engine 5.9.2](https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine)
 - [microsoft-azure-msal4j 1.13.4](https://mvnrepository.com/artifact/com.microsoft.azure/msal4j)
 - [auth0 1.44.2](https://mvnrepository.com/artifact/com.auth0/auth0)
-- [bouncycastle-bcmail-jdk15on 1.72](https://mvnrepository.com/artifact/org.bouncycastle/bcmail-jdk15on)
+- [bouncycastle-bcmail-jdk18on 1.72](https://mvnrepository.com/artifact/org.bouncycastle/bcmail-jdk18on)
