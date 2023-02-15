@@ -6,5 +6,5 @@
       - [Session - user authentication](https://github.com/softvision-dev/webpdf-wsclient/wiki/user-authentication)
       - [Session - OAuth2 authorization](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2)
    - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Error-Codes)
-   - [Source code](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source-Code)
+   - [Building the project](https://github.com/softvision-dev/webpdf-wsclient/wiki/Source-Code)
    - [External dependencies](https://github.com/softvision-dev/webpdf-wsclient/wiki/External-dependencies)
