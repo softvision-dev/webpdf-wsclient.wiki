@@ -11,7 +11,20 @@ This library is build with the [IntelliJ IDEA IDE](https://www.jetbrains.com/ide
 This project uses [Maven](https://maven.apache.org/) as it's build management tool. To produce all necessary artifacts, you can simply run:
  
 `mvn clean install`
-  
+
+## jaxb2-basics
+To build this project, you need to provide the following dependency in an appropriate manner:
+```xml
+<dependency>
+  <groupId>org.jvnet.jaxb2_commons</groupId>
+  <artifactId>jaxb2-basics</artifactId>
+  <version>0.12.1-SNAPSHOT</version>
+</dependency>
+```
+(https://github.com/highsource/jaxb2-basics)
+
+Which can not be found in maven central.
+
 ## Testing the project
 The Maven build lifecycle, will also cause the execution of some basic unit tests, which will check the proper functionality of all classes contained in this library.
 
