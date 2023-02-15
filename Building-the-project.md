@@ -12,8 +12,8 @@ This project uses [Maven](https://maven.apache.org/) as it's build management to
  
 `mvn clean install`
 
-## jaxb2-basics
-To build this project, you need to provide the following dependency in an appropriate manner:
+### jaxb2-basics
+To build this project, you need to provide the following dependency - for the jaxb-maven-plugin - in an appropriate manner:
 ```xml
 <dependency>
   <groupId>org.jvnet.jaxb2_commons</groupId>
