@@ -1,4 +1,4 @@
-To download and install the library you currently have the following options.
+To download and use the library in your project, you currently have the following options.
 
 ## Maven
 Add a dependency to your project.
