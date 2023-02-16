@@ -65,7 +65,7 @@ The method to set the source document has been renamed to _"setSourceDocument"_ 
 ```java
 webService.setSourceDocument(session.getDocumentManager().uploadDocument(file));
 ```
-The _"DocumentManager"_ itself can now be found in package: **"net.webpdf.wsclient.session.rest.documents.manager"**. (Even though you will most likely access it, using your session instance, as can be seen above.)
+The _"DocumentManager"_ itself can now be found in package: **"net.webpdf.wsclient.session.rest.documents.manager"**. (Even though you will most likely access it, using your session instance - as seen above.)
 
 **SOAP:**
 ```java
