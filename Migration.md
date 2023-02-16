@@ -60,14 +60,14 @@ You will also encounter the following changes:
 - The _"WebServiceType"_ enumeration has been relocated to: **"net.webpdf.wsclient.webservice"** otherwise it has not been changed.
 
 ### Selecting the source document:
-The method to set the source document has been renamed to _"setSourceDocument"_ and it shall be done in this manner now:\
-**REST:**
+The method to set the source document has been renamed to _"setSourceDocument"_ and it shall be done in this manner now:
+#### REST:
 ```java
 webService.setSourceDocument(session.getDocumentManager().uploadDocument(file));
 ```
 The _"DocumentManager"_ itself can now be found in package: **"net.webpdf.wsclient.session.rest.documents.manager"**. (Even though you will most likely access it, using your session instance - as seen above.)
 
-**SOAP:**
+#### SOAP:
 ```java
 webService.setSourceDocument(new SoapWebServiceDocument(file.toURI(), fileOut));
 ```
