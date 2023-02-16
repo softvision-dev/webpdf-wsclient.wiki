@@ -5,7 +5,7 @@ Let´s discuss the classes you will most likely use in your application in their
 ### SessionFactory:
 Your wsclient related code most likely starts with a line, that should look like this:
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(WebServiceProtocol.REST, new URL("http://localhost:8080/webPDF/"))) {
+try (RestSession<RestDocument> session = SessionFactory.createInstance(WebServiceProtocol.SOME_PROTOCOL, new URL("http://localhost:8080/webPDF/"))) {
 ```
 
 And you will see, that not much has changed about this line itself - this still is the way to request a REST or SOAP session in 9.0.0.
