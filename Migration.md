@@ -3,7 +3,7 @@ Version 9.0.0 redesigned, restructured and renamed many methods, classes and pac
 Let´s discuss those changes, in the order you will most likely encounter them in your implementation:
 
 ### SessionFactory:
-Your wsclient related code most likely starts with a line, that should look like this:
+You will most likely start with a line, that should look something like this:
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(WebServiceProtocol.SOME_PROTOCOL, new URL("http://localhost:8080/webPDF/"))) {
 ```
