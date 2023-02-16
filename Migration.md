@@ -28,7 +28,7 @@ This package - however - you should keep in mind for later, as it now contains a
 For now, just adapt your imports accordingly.
 
 ### Login and credentials:
-If your server required credentials to login, your next lines - most likely - may look something like this:
+If your server required credentials to login, your next lines may look something like this:
 ```java
 UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials("username", "password");
 session.setCredentials(userCredentials);
