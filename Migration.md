@@ -23,7 +23,7 @@ The first incompatibilities you will encounter:
 - The enumeration _"WebServiceProtocol"_ has been moved to **"net.webpdf.wsclient.webservice"** otherwise it has remained the same.\
 This package - however - you should keep in mind for later, as it now contains all things concerning the webservice call itself.
 
-- And the configuration type _"TLSContext"_ has been relocated to **"net.webpdf.wsclient.session.connection.https"**.
+- And the configuration type _"TLSContext"_ and it´s parameter types have been relocated to **"net.webpdf.wsclient.session.connection.https"**.
 
 For now, just adapt your imports accordingly.
 
