@@ -35,7 +35,7 @@ session.setCredentials(userCredentials);
 ```
 possibly followed by "session.login();" for REST.\
 Nothing has changed for those lines and nothing requires adaptations here, but you may want to have a closer look at the overloaded methods _"setCredentials"_ (SOAP) and _"login"_ (REST), which have been described in a previous chapter of this wiki: [OAuth2](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2).\
-Which provide alternatives to the "classical" user credentials.
+Those overloaded methods now provide alternatives to the "classical" user credentials.
 
 ### Proxy Configuration:
 Should you require to configure a client side proxy now, the line:
