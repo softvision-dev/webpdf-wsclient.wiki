@@ -38,11 +38,11 @@ Nothing has changed for those lines and nothing requires adaptations here, but y
 Those overloaded methods now provide alternatives to the "classical" user credentials.
 
 ### Proxy Configuration:
-Should you require to configure a client side proxy:
+Should you require to configure a client side proxy like this:
 ```java
 session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
 ```
-Is exactly the same, but the class _"ProxyConfiguration"_ has been relocated to package: **"net.webpdf.wsclient.session.connection.proxy"**.
+The line remains exactly the same, but the class _"ProxyConfiguration"_ has been relocated to package: **"net.webpdf.wsclient.session.connection.proxy"**.
 
 ### Webservice Factory:
 No matter whether you are using REST or SOAP - the next thing a wsclient user will do, is to create a webservice instance:
