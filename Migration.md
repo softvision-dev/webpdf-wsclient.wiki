@@ -44,7 +44,7 @@ session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
 ```
 Is exactly the same, but the class _"ProxyConfiguration"_ has been relocated to package: **"net.webpdf.wsclient.session.connection.proxy"**.
 
-### Webservice Factory
+### Webservice Factory:
 No matter whether you are using REST or SOAP - the next thing a wsclient user will do, is to create a webservice instance:
 ```java
 SomeWebService<SomeDocumentType> webService = WebServiceFactory.createInstance(session, WebServiceType.SOME_WEBSERVICE_TYPE);
@@ -54,9 +54,23 @@ The "WebServiceFactory" itself can now be found in package: **"net.webpdf.wsclie
 You will also encounter the following changes:
 #### DocumentTypes
 - The generic Document type, that you will select for you webservice has been relocated to either: **"net.webpdf.wsclient.session.soap.documents"** (in case of the _"SoapDocument"_) or to **"net.webpdf.wsclient.session.rest.documents"** (in case of the _"RestDocument"_).
-- The following most likely will not influence your implementation, but it shall be mentioned and you may have recognized, that _"SoapDocument"_ and _"RestDocument"_ are now interface types, instead of the actual implementations: _"SoapWebServiceDocument"_ and _"RestWebServiceDocument"_, found in the same packages.
+- You may also recognize, that _"SoapDocument"_ and _"RestDocument"_ are now interface types, instead of the actual implementations: _"SoapWebServiceDocument"_ and _"RestWebServiceDocument"_, found in the same packages.
 
 #### WebServiceType
 - The _"WebServiceType"_ enumeration has been relocated to: **"net.webpdf.wsclient.webservice"** otherwise it has not been changed.
+
+### Selecting the source document:
+The method to set the source document has been renamed to _"setSourceDocument"_ and it shall be done in this manner now:\
+**REST:**
+```java
+webService.setSourceDocument(session.getDocumentManager().uploadDocument(file));
+```
+The _"DocumentManager"_ itself can now be found in package: **"net.webpdf.wsclient.session.rest.documents.manager"**. (Even though you will most likely access it, using your session instance, as can be seen above.)
+
+**SOAP:**
+```java
+webService.setSourceDocument(new SoapWebServiceDocument(file.toURI(), fileOut));
+```
+As already mentioned: _"SoapDocument"_ now is an interface type and may no longer be instantiated directly. Use the "SoapWebServiceDocument" implementation instead, which can be found in package: **"net.webpdf.wsclient.session.soap.documents"**.
 
 <work in progress>
