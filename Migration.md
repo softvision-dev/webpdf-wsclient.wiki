@@ -3,18 +3,18 @@ Version 9.0.0 redesigned, restructured and renamed many methods, classes and pac
 Let´s discuss the classes you will most likely use in your application in their intended order of appearance in your code:
 
 ### SessionFactory:
-Your wsclient related code most likely starts with a line, that should look like this:\
+Your wsclient related code most likely starts with a line, that should look like this:
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(WebServiceProtocol.REST, new URL("http://localhost:8080/webPDF/"))) {
 ```
 
 And you will see, that not much has changed about this line itself - this still is the way to request a REST or SOAP session in 9.0.0.
-The SessionFactory still can be found in package **"net.webpdf.wsclient.session"** and still provides two static methods, that allow to either establish a HTTP connection to your webPDF server:\
+The SessionFactory still can be found in package **"net.webpdf.wsclient.session"** and still provides two static methods, that allow to either establish a HTTP connection to your webPDF server:
 ```java
 public static <T extends Session> T createInstance(@NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url)
 ```
 
-or a HTTPS connection - by providing an additional TLSContext:\
+or a HTTPS connection - by providing an additional TLSContext:
 ```java
 public static <T extends Session> T createInstance(@NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url, @Nullable TLSContext tlsContext)
 ```
@@ -28,8 +28,6 @@ For now, just adapt your imports accordingly.
 
 ### Login and credentials:
 If your server required credentials to login, your next lines - most likely - may look something like this:
-
-**SOAP:**
 ```java
 UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials("username", "password");
 session.setCredentials(userCredentials);
