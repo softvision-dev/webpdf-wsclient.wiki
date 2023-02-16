@@ -1,6 +1,6 @@
 Version 9.0.0 redesigned, restructured and renamed many methods, classes and packages of this library, you should be aware of those changes before migrating.
 
-Let´s discuss the classes you will most likely use in your application in their intended order of appearance in your code:
+Let´s discuss those changes, in the order you will most likely encounter them in your implementation:
 
 ### SessionFactory:
 Your wsclient related code most likely starts with a line, that should look like this:
