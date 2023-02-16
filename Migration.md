@@ -38,7 +38,7 @@ Nothing has changed for those lines and nothing requires adaptations here, but y
 Those overloaded methods now provide alternatives to the "classical" user credentials.
 
 ### Proxy Configuration:
-Should you require to configure a client side proxy now:
+Should you require to configure a client side proxy:
 ```java
 session.setProxy(new ProxyConfiguration("127.0.0.1", 8888));
 ```
