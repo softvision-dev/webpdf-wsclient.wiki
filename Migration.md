@@ -53,7 +53,9 @@ The line remains exactly the same, but the class _"ProxyConfiguration"_ has been
 ### Webservice Factory:
 No matter whether you are using REST or SOAP - the next thing a wsclient user will do, is to create a webservice instance:
 ```java
-SomeWebService<SomeDocumentType> webService = WebServiceFactory.createInstance(session, WebServiceType.SOME_WEBSERVICE_TYPE);
+SomeWebService<SomeDocumentType> webService = WebServiceFactory.createInstance(
+  session, WebServiceType.SOME_WEBSERVICE_TYPE
+);
 ```
 The "WebServiceFactory" itself can now be found in package: **"net.webpdf.wsclient.webservice"**.
 
