@@ -81,4 +81,39 @@ webService.setSourceDocument(new SoapWebServiceDocument(file.toURI(), fileOut));
 ```
 As already mentioned: _"SoapDocument"_ now is an interface type and may no longer be instantiated directly. Use the _"SoapWebServiceDocument"_ implementation instead, which can be found in package: **"net.webpdf.wsclient.session.soap.documents"** and is otherwise identical to the _"old SoapDocument"_.
 
+### Parameterization
+#### SOAP:
+The parameterization for you SOAP webservice calls has not changed much and you still will be able to parameterize a webservice in the same way:
+```java
+webService.getOperationParameters().setPages("1-5");
+webService.getOperationParameters().setEmbedFonts(true);
+
+webService.getOperationParameters().setPdfa(new PdfaType());
+webService.getOperationParameters().getPdfa().setConvert(new PdfaType.Convert());
+webService.getOperationParameters().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
+webService.getOperationParameters().getPdfa().getConvert().setErrorReport(PdfaErrorReportType.MESSAGE);
+
+#### REST:
+The REST interface is now using it´s own set of Parameter types, which are generated using the webPDF [webPDF openAPI definition](https://portal.webpdf.de/webPDF/help/doc/en/openapi.html). You can find those types in package **"net.webpdf.wsclient.openapi"**. The logic itself has not changed much, but be aware that all types have changed:
+```java
+webService.getOperationParameters().setPages("1-5");
+webService.getOperationParameters().setEmbedFonts(true);
+
+OperationPdfa pdfa = new OperationPdfa();
+webService.getOperationParameters().setPdfa(pdfa);
+OperationConvertPdfa convertPdfa = new OperationConvertPdfa();
+pdfa.setConvert(convertPdfa);
+convertPdfa.setLevel(OperationConvertPdfa.LevelEnum._3B);
+convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
+```
+
+#### Billing, Password and Settings (REST and SOAP)
+Be aware that you can now access the webservice independent "billing", "password" and "settings" like so:
+```java
+webService.getPassword();
+webService.getBilling();
+webService.getSettings();
+```
+Instead of searching for those settings via _"getOperationData()"_
+
 ## work in progress
