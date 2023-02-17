@@ -12,7 +12,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 ```
 
 ### ClientResultException
-A _"ClientResultException"_ is a subtype of a ResultException that indicates some fail state of your wsclient application. The error codes contained in a _"ClientResultException"_ must not be confused with the webPDF server error codes and are strictly limited to describing issues in the wsclient library itself.
+A _"ClientResultException"_ is a subtype of a ResultException that indicates some fail state of your wsclient application. The error codes contained in a _"ClientResultException"_ must not be confused with the webPDF server error codes and are strictly limited to describing issues in the wsclient library.
 
 You can find those error codes described [here](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/exception/Error.java).
 
