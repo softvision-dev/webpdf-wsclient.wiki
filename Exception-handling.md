@@ -1,5 +1,5 @@
 ### ResultException
-_"ResultException"_s are the common, generic base type for all exceptions thrown by the wsclient. If you don´t require a more detailed error handling, it is sufficient to catch all ResultExceptions in a common catch:
+_"ResultException"s_ are the common, generic base type for all exceptions thrown by the wsclient. If you don´t require a more detailed error handling, it is sufficient to catch all ResultExceptions in a common catch:
 ```java
 try (RestSession<RestDocument> session = SessionFactory.createInstance(
      WebServiceProtocol.REST,
