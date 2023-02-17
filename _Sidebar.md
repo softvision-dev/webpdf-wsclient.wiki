@@ -6,6 +6,6 @@
       - [Session - user authentication](https://github.com/softvision-dev/webpdf-wsclient/wiki/user-authentication)
       - [Session - OAuth2 authorization](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2)
    - [Migration](https://github.com/softvision-dev/webpdf-wsclient/wiki/Migration)
-   - [Error codes](https://github.com/softvision-dev/webpdf-wsclient/wiki/Exception-handling)
+   - [Exception handling](https://github.com/softvision-dev/webpdf-wsclient/wiki/Exception-handling)
    - [Building the project](https://github.com/softvision-dev/webpdf-wsclient/wiki/Building-the-project)
    - [External dependencies](https://github.com/softvision-dev/webpdf-wsclient/wiki/External-dependencies)
