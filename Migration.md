@@ -13,12 +13,16 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(
 And you will see, that not much has changed about this line itself - this still is the way to request a REST or SOAP session in 9.0.0.
 The SessionFactory still can be found in package **"net.webpdf.wsclient.session"** and still provides two static methods, that allow to either establish a HTTP connection to your webPDF server:
 ```java
-public static <T extends Session> T createInstance(@NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url)
+public static <T extends Session> T createInstance(
+  @NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url
+)
 ```
 
 or a HTTPS connection - by providing an additional TLSContext:
 ```java
-public static <T extends Session> T createInstance(@NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url, @Nullable TLSContext tlsContext)
+public static <T extends Session> T createInstance(
+  @NotNull WebServiceProtocol webServiceProtocol, @NotNull URL url, @Nullable TLSContext tlsContext
+)
 ```
 
 The first incompatibilities you will encounter:
