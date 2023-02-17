@@ -5,7 +5,9 @@ Let´s discuss those changes, in the order you will most likely encounter them i
 ### SessionFactory:
 You will most likely start with a line, that should look something like this:
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(WebServiceProtocol.SOME_PROTOCOL, new URL("http://localhost:8080/webPDF/"))) {
+try (RestSession<RestDocument> session = SessionFactory.createInstance(
+  WebServiceProtocol.SOME_PROTOCOL, new URL("http://localhost:8080/webPDF/"))
+) {
 ```
 
 And you will see, that not much has changed about this line itself - this still is the way to request a REST or SOAP session in 9.0.0.
