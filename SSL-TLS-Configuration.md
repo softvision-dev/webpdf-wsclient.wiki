@@ -15,7 +15,8 @@ File keystore = new File("./someKeystoreFile");
 // Accessing a keystore might require a password.
 String keystorePassword = "keystorePassword";
 
-// The TLSContext provides a set of overloaded constructors, that allow to operate with, or without keystore etc.
+// The TLSContext provides a set of overloaded constructors, that allow to specify whether a keystore is used,
+// whether self signed certificates are accepted etc.
 TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, keystore, keystorePassword);
 
 // The SessionContext allows to set advanced options via chainable setters.
