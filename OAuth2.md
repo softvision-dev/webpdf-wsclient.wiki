@@ -8,7 +8,7 @@ Such a token may be requested from an authorization provider (currently the webP
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext,
    // An implementation of "OAuth2Provider" is used to provide an access token:
    (azureSession) -> {
-   // Request an access token from the Azure authorization provider:
+      // Request an access token from the Azure authorization provider:
       ConfidentialClientApplication app = null;
       try {
          app = ConfidentialClientApplication.builder(
