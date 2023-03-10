@@ -16,7 +16,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
 
 A UserAuthProvider will automatically use the provided authentication data, to login to the server. It will store the session access token - that the server provides for a valid authentication. It will also automatically refresh such a token should it expire.
 
-You might also want to set a skew time for the session refresh, to avoid expiry issues caused by transfer delays.
+You might also want to set a skew time for the token refreshing, to avoid expiry issues caused by transfer delays.
 ```java
 // Set the token refresh skew time in seconds.
 SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST,new URL("http://localhost:8080/webPDF/"))
