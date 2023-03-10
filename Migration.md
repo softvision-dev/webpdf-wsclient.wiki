@@ -19,8 +19,8 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
 The _SessionContext_ bundles the configuration of the _WebServiceProtocol_ server URL, _TLSContext_ and _ProxyConfiguration_ to a common object:
 ```java
 SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,"https://localhost:8043/webPDF/")
-                            .setTlsContext(new TLSContext(TLSProtocol.TLSV1_3, true, new File("AKeystore.file"), "keystorePassword"))
-                            .setProxy(new ProxyConfiguration("localhost", 8888));
+   .setTlsContext(new TLSContext(TLSProtocol.TLSV1_3, true, new File("AKeystore.file"), "keystorePassword"))
+   .setProxy(new ProxyConfiguration("localhost", 8888));
 ```
 It is no longer allowed to set/alter the _TLSContext_ or _ProxyConfiguration_ of a running _Session_, instead both must be known when the session is initialized.
 The _WebserviceProtocol_ enumeration and the required server URL did not change and the ProxyConfiguration is exactly the same as in prior version, but the _TLSContext_ changed.
