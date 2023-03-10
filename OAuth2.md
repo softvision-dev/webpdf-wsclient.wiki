@@ -1,6 +1,8 @@
 Additionally to (or instead of) a user based authentication, your webPDF server may accept [OAuth2 authorization tokens](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2.html) to establish the permissions of your session.
 
-Such a token may be requested from an authorization provider (currently the webPDF server supports [Azure AD](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_azure_ad.html) and [Auth0](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_auth0.html)) and may be set as the credentials of your session.
+Such a token may be requested from an authorization provider (currently the webPDF server supports [Azure AD](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_azure_ad.html) and [Auth0](https://portal.webpdf.de/webPDF/help/doc/en/server/server_security/server_security_oauth2/server_security_oauth2_auth0.html)).
+
+To provide such a token to the wsclient, you must implement the OAuth2Provider accordingly.
 
 The usage is identical for REST and SOAP - hence only REST usage examples shall be provided.
 
@@ -69,3 +71,5 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
       //...
 }
 ```
+
+The webPDF server can not automatically refresh such access tokens and your implementation of OAuth2Provider is required to recognize the necessity and provide the means to refresh the tokens.
