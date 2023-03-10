@@ -1,10 +1,7 @@
 ### ResultException
 _"ResultException"s_ are the common, generic base type for all exceptions thrown by the wsclient. If you don´t require a more detailed error handling, it is sufficient to catch all _"ResultException"s_ in a common catch:
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.REST,
-     new URL("http://localhost:8080/webPDF/")
-   )) {   
+try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {   
    ...
 } catch (ResultException e) {
    // Handle the exception here.
@@ -20,8 +17,8 @@ You can find those error codes described [here](https://github.com/softvision-de
 ...
 } catch (ClientResultException ex) {
   String msg = ex.getMessage();
-  Error error = ex.getError();
-  int errorCode = ex.getCode();
+  Error error = ex.getWsclientError();
+  int errorCode = ex.getErrorCode();
 }
 ```
 
@@ -31,19 +28,22 @@ A _"ServerResultException"_ describes a fail state of the webPDF server itself. 
 ```java
 ...
 } catch (ServerResultException ex) {
-  String msg = ex.getErrorMessage();
+  String msg = ex.getMessage();
+  Error error = ex.getWsclientError();
   int errorCode = ex.getErrorCode();
-  String stacktraceMessage = ex.getStackTraceMessage();
 }
 ```
 
-### TokenProviderResultException
-wsclient 9.0.0 introduced the ability to use custom TokenProviders for [OAuth2](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2) authorization. You have to provide some implementation of such a TokenProvider and in doing so, you may encounter and rethrow any number of custom Exceptions.\
+### AuthResultException
+wsclient 9.0.0 introduced the ability to use custom TokenProviders for [OAuth2](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2) authorization. You have to provide some implementation of such an [OAuth2Provider](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/auth/OAuth2Provider.java) and in doing so, you may encounter and rethrow any number of custom Exceptions.\
 A _"TokenProviderResultException"_ is a subtype of a ResultException that wraps those exceptions and stores the actual exception as it´s cause.
 
 ```java
 ...
 } catch (TokenProviderResultException ex) {
+  String msg = ex.getMessage();
+  Error error = ex.getWsclientError();
+  int errorCode = ex.getErrorCode();
   Throwable cause = ex.getCause();
 }
 ```
