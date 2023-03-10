@@ -87,7 +87,7 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
    SoapDocument sourceDocument = session.createDocument(new File("./files/lorem-ipsum.docx"));
    // Execute the webservice call and download the result to the target file
    try (SoapDocument targetDocument = webService.process(sourceDocument)) {
-      // A SoapDocument contains handlers for both the source and the target document, for this reason the
+      // A SoapDocument contains handlers for both the source and the result document, for this reason the
       // "sourceDocument" and "targetDocument" are identical for SOAP.
       // You can now write the result to a file or OutputStream.
       targetDocument.writeResult(new File("./result/converter_soap.pdf"));
