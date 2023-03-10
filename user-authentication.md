@@ -2,40 +2,23 @@ Previous examples - in this wiki - assumed a webPDF server, that allowed anonymo
 
 Should the server require a [login via username and password](https://portal.webpdf.de/webPDF/help/doc/en/configuration/configuration_files/configuration_user.html), you should provide a "UserAuthProvider".
 
-### Usage
-```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.REST,
-     new URL("http://localhost:8080/webPDF/")
-)) {
-   // Provide the credentials to your session.
-   UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials(
-     "User123",
-     "password"
-   );
-   session.setCredentials(userCredentials);
+The usage is identical for REST and SOAP - hence only a REST usage example shall be provided:
 
-   session.login();
-   ...
-} catch (ResultException e) {
-   ...
+```java
+// ...
+AuthProvider authProvider = new UserAuthProvider("User123", "password");
+try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
+   // ...
+} catch (ResultException ex) {
+   // ...
 }
 ```
 
-### Usage via SOAP
+A UserAuthProvider will automatically use the provided authentication data, to login to the server. It will store the session access token, that the server provides upon a valid authentication. It will also automatically refresh such a token should it expire.
+
+You might also want to set a skew time for the session refresh, to avoid expiry issues caused by transfer delays.
 ```java
-try (SoapSession<SoapDocument>  session = SessionFactory.createInstance(
-     WebServiceProtocol.SOAP,
-     new URL("http://localhost:8080/webPDF/")
-)) {
-   // Provide the credentials to your session.
-   UsernamePasswordCredentials userCredentials = new UsernamePasswordCredentials(
-     "User123",
-     "password"
-   );
-   session.setCredentials(userCredentials);
-   ...
-} catch (ResultException e) {
-   ...
+// Set the token refresh skew time in seconds.
+SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST,new URL("http://localhost:8080/webPDF/"))
+   .setSkewTime(5);
 }
-```
