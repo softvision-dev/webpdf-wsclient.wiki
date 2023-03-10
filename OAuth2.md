@@ -5,7 +5,7 @@ Such a token may be requested from an authorization provider (currently the webP
 The usage is identical for REST and SOAP - hence only REST usage examples shall be provided.
 Simplified the following examples both implement the wsclient interface "OAuth2Provider" and provide an instance of such an AuthProvider to the session factory via:
 ```java
-SessionFactory.createInstance(sessionContext, **authProvider**)
+SessionFactory.createInstance(sessionContext, authProvider)
 ```
 
 ### REST - Azure AD - using the [msal4j](https://mvnrepository.com/artifact/com.microsoft.azure/msal4j) library
