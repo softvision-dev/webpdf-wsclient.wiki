@@ -92,7 +92,8 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
       // You can now write the result to a file or OutputStream.
       targetDocument.writeResult(new File("./result/converter_soap.pdf"));
 
-      // Remember, to always close SoapDocuments.
+      // SoapDocuments should always be closed - it is recommended to wrap SoapDocuments in
+      // a try-with-resources statement.
    }
 } catch (ResultException e) {
    // Handle the exception as you see fit.
@@ -107,7 +108,8 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
    UrlConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
    // ...
    try (SoapDocument resultDocument = webService.process()) {
-      // Remember, to always close SoapDocuments.
+      // SoapDocuments should always be closed - it is recommended to wrap SoapDocuments in
+      // a try-with-resources statement.
    }
 }
 // ...
