@@ -6,85 +6,83 @@ The following are basic usage examples that call the "Converter" webservice of a
 
 ### Usage via REST
 ```java
-// Prepare the session by selecting the webPDF REST interface
-try (RestSession<RestDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.REST,
-     new URL("http://localhost:8080/webPDF/")
-   )) {   
-   // Connect to the server
-   session.login();
+// Prepare the session´s context (Each new Session should receive a fresh SessionContext instance.)
+SessionContext context = new SessionContext(WebServiceProtocol.REST,
+   new URL("http://localhost:8080/webPDF/"));
+// Select an AuthProvider for the session (Each new Session should receive a fresh AuthProvider instance.)
+AuthProvider authProvider = new AnonymousAuthProvider();
 
+// Prepare the session by selecting the webPDF REST interface
+try (RestSession<RestDocument> session = SessionFactory.createInstance(context, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterRestWebService<RestDocument> webService = WebServiceFactory.createInstance(
-     session,
-     WebServiceType.CONVERTER
-   );
+   ConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
 
    // Upload the source file to the Server and receive a reference to the document
    // and make the source document known to the prepared webservice call
-   File source = new File("./files/lorem-ipsum.docx");
-   webService.setSourceDocument(session.getDocumentManager().uploadDocument(source));
-   
+   session.getDocumentManager().uploadDocument(new File("./files/lorem-ipsum.docx"));
+   // Or use the shortcut
+   session.uploadDocument(new File("./files/lorem-ipsum.docx"));
+
    // Parameterize the webservice call
    webService.getOperationParameters().setPages("1-4");
    webService.getOperationParameters().setEmbedFonts(true);
-   
+
    OperationPdfa pdfa = new OperationPdfa();
    webService.getOperationParameters().setPdfa(pdfa);
    OperationConvertPdfa convertPdfa = new OperationConvertPdfa();
    pdfa.setConvert(convertPdfa);
    convertPdfa.setLevel(OperationConvertPdfa.LevelEnum._3B);
    convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
-   
+
    // Execute the webservice call and receive a reference to the result document
    RestDocument resultDocument = webService.process();
-   
+
    // Download the result document to your local file system
    File target = new File("./result/converter_rest.pdf");
-   try (FileOutputStream fileOutputStream = new FileOutputStream(target)) {
+   try (OutputStream fileOutputStream = new FileOutputStream(target)) {
       session.getDocumentManager().downloadDocument(resultDocument, fileOutputStream);
    }
-} catch (ResultException e) {
-   ...
+   // Or use the shortcut
+   resultDocument.downloadDocument(target);
+} catch (ResultException ex) {
+   // Handle the exception as you see fit.
 }
 ```
 
 ### Usage via SOAP
 ```java
+// Prepare the session´s context (Each new Session should receive a fresh SessionContext instance.)
+SessionContext context = new SessionContext(WebServiceProtocol.SOAP,
+   new URL("http://localhost:8080/webPDF/"));
+// Select an AuthProvider for the session (Each new Session should receive a fresh AuthProvider instance.)
+AuthProvider authProvider = new AnonymousAuthProvider();
+
 // Prepare the session by selecting the webPDF SOAP interface
-try (Session<SoapDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.SOAP,
-     new URL("http://localhost:8080/webPDF/")
-   )) {   
+try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterWebService<SoapDocument> webService = WebServiceFactory.createInstance(
-     session,
-     WebServiceType.CONVERTER
-   );
-   
-   // Make the source and target document known to the prepared webservice call
-   File source = new File("./files/lorem-ipsum.docx");
-   File target = new File("./result/converter_soap.pdf");
-   webService.setSourceDocument(new SoapWebServiceDocument(source.toURI(), target));
-   
+   ConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
+
    // Parameterize the webservice call
    webService.getOperationParameters().setPages("1-4");
    webService.getOperationParameters().setEmbedFonts(true);
-   
+
    webService.getOperationParameters().setPdfa(new PdfaType());
    webService.getOperationParameters().getPdfa().setConvert(new PdfaType.Convert());
    webService.getOperationParameters().getPdfa().getConvert().setLevel(PdfaLevelType.LEVEL_3B);
-   webService.getOperationParameters().getPdfa().getConvert().setErrorReport(
-      PdfaErrorReportType.MESSAGE
-   );
-   
+   webService.getOperationParameters().getPdfa().getConvert().setErrorReport(PdfaErrorReportType.MESSAGE);
+
+   // Select the source document
+   SoapDocument sourceDocument = session.createDocument(new File("./files/lorem-ipsum.docx"));
    // Execute the webservice call and download the result to the target file
-   try (SoapDocument soapDocument = webService.process()) {
-      // After calling "process" The file "target" should contain the resulting document.
-      // You can use the "SoapDocument" handle to request further information concerning
-      // your result document - otherwise the webservice call terminates here.
+   try (SoapDocument targetDocument = webService.process(sourceDocument)) {
+      // A SoapDocument contains handlers for both the source and the target document, for this reason the
+      // "sourceDocument" and "targetDocument" are identical for SOAP.
+      // You can now write the result to a file or OutputStream.
+      targetDocument.writeResult(new File("./result/converter_soap.pdf"));
+
+      // Remember, to always close SoapDocuments.
    }
 } catch (ResultException e) {
-   ...
+   // Handle the exception as you see fit.
 }
 ``` 
