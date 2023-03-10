@@ -110,4 +110,5 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
       // Remember, to always close SoapDocuments.
    }
 }
+// ...
 ```
