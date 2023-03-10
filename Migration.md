@@ -25,7 +25,19 @@ SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,"http
 It is no longer allowed to set/alter the _TLSContext_ or _ProxyConfiguration_ of a running _Session_, instead both must be known when the session is initialized.
 The _WebserviceProtocol_ and the required server URL did not change and the ProxyConfiguration is exactly the same as in prior version, but the _TLSContext_ changed.
 
-## [TLSContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSContext.java)
+## [TLSContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSContext.java):
+Previously you will probably have used setters:
+```java
+TLSContext tlsContext = new TLSContext();
+tlsContext.setAllowSelfSigned(selfSigned);
+tlsContext.setTrustStore(keystoreFile, "");
+```
 
+Which is no longer valid. Instead the _TLSContext_ comes with a number of overloaded constructors, that already limit and define the possible combinations of parameters:
+```java
+TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, trustStore, trustStorePassword);
+tlsContext = new TLSContext(tlsProtocol, allowSelfSigned));
+```
+The parameters itself have remained the same, but it shall be mentioned, that [TLSProtocol](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSProtocol.java) now supports TLSv1.3
 
  # work in progress
