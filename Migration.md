@@ -5,14 +5,14 @@ Let´s discuss those changes, in the order you will most likely encounter them i
 ## [SessionFactory](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/SessionFactory.java):
 You will most likely start with a line, that should look something like this:
 ```java
-try (RestSession<SOME_DOCUMENT_TYPE> session = SessionFactory.createInstance(
+try (SomeSessionType<SOME_DOCUMENT_TYPE> session = SessionFactory.createInstance(
   WebServiceProtocol.SOME_PROTOCOL, new URL("http://localhost:8080/webPDF/"))
 ) {
 ```
 
 The _SessionFactory_ still is your entry point and you will still call _createInstance()_ to acquire a wsclient Session. But it´s parameters have changed:
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
+try (SomeSessionType<SOME_DOCUMENT_TYPE> session = SessionFactory.createInstance(sessionContext, authProvider)) {
 ```
 
 ## [SessionContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/SessionContext.java):
