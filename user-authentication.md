@@ -21,5 +21,4 @@ You might also want to set a skew time for the token refreshing, to avoid expiry
 // Set the token refresh skew time in seconds.
 SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST,new URL("http://localhost:8080/webPDF/"))
    .setSkewTime(5);
-}
 ```
