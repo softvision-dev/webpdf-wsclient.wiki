@@ -33,7 +33,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
          // Occurring exceptions can and should be wrapped as AuthResultExceptions.
          throw new AuthResultException(ex);
       }
-})) {
+   })) {
    // ...
 }
 ```
