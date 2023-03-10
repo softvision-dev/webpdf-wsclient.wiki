@@ -14,7 +14,7 @@ SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST, new 
 // the "AnonymousAuthProvider".
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext)) {
    // Do something.
-} catch (ResultException e) {
+} catch (ResultException ex) {
    // Handle exceptions as you see fit.
 }
 ```
