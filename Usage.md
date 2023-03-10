@@ -95,7 +95,7 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
       // SoapDocuments should always be closed - it is recommended to wrap SoapDocuments in
       // a try-with-resources statement.
    }
-} catch (ResultException e) {
+} catch (ResultException ex) {
    // Handle the exception as you see fit.
 }
 ```
