@@ -33,7 +33,7 @@ tlsContext.setAllowSelfSigned(selfSigned);
 tlsContext.setTrustStore(keystoreFile, "");
 ```
 
-Which is no longer valid. Instead the _TLSContext_ comes with a number of overloaded constructors, that limit and define the possible valid combinations of parameters:
+Which is no longer valid. Instead the _TLSContext_ comes with a number of overloaded constructors, that limit and define the possible, valid combinations of parameters:
 ```java
 TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, trustStore, trustStorePassword);
 tlsContext = new TLSContext(tlsProtocol, allowSelfSigned));
