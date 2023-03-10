@@ -7,13 +7,13 @@ The following are basic usage examples that call the "Converter" webservice of a
 ### Usage via REST
 ```java
 // Prepare the session´s context (Each new Session should receive a fresh SessionContext instance.)
-SessionContext context = new SessionContext(WebServiceProtocol.REST,
+SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST,
    new URL("http://localhost:8080/webPDF/"));
 // Select an AuthProvider for the session (Each new Session should receive a fresh AuthProvider instance.)
 AuthProvider authProvider = new AnonymousAuthProvider();
 
 // Prepare the session by selecting the webPDF REST interface
-try (RestSession<RestDocument> session = SessionFactory.createInstance(context, authProvider)) {
+try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
 
@@ -52,7 +52,7 @@ Currently only the UrlConverter webservice does not require a source document, y
 unparameterized "process" method to execute it:
 ```java
 // ...
-try (RestSession<RestDocument> session = SessionFactory.createInstance(context, authProvider)) {
+try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    UrlConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
    // ...
    RestDocument resultDocument = webService.process();
@@ -64,13 +64,13 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(context, 
 ### Usage via SOAP
 ```java
 // Prepare the session´s context (Each new Session should receive a fresh SessionContext instance.)
-SessionContext context = new SessionContext(WebServiceProtocol.SOAP,
+SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,
    new URL("http://localhost:8080/webPDF/"));
 // Select an AuthProvider for the session (Each new Session should receive a fresh AuthProvider instance.)
 AuthProvider authProvider = new AnonymousAuthProvider();
 
 // Prepare the session by selecting the webPDF SOAP interface
-try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, authProvider)) {
+try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
 
@@ -104,7 +104,7 @@ Currently only the UrlConverter webservice does not require a source document, y
 unparameterized "process" method to execute it:
 ```java
 // ...
-try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, authProvider)) {
+try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    UrlConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
    // ...
    try (SoapDocument resultDocument = webService.process()) {
