@@ -40,30 +40,26 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
 
 ### REST - Auth0 - using the [auth0](https://mvnrepository.com/artifact/com.auth0/auth0) library
 ```java
-try (RestSession<RestDocument> session = SessionFactory.createInstance(
-     WebServiceProtocol.REST,
-     new URL("http://localhost:8080/webPDF")
-)) {
-   // For a Rest Session the OAuth2 token is set during login.
-   // If you already have such a token, you can provide it here,
-   // otherwise you may define a token provider:
-   session.login(
-      // Implement the Auth0 TokenProvider
-      () -> {
-         // Request an access token from the Auth0 authorization provider:
-         AuthAPI auth = new AuthAPI(
-            "URL of the authority to request authorization from.",
-            "The ID of the client to authorize",
-            "The client secret"
-         );
-         TokenRequest tokenRequest = auth.requestToken("The Audience to aquire the token for.");
-         // Create and return the webPDF wsclient access Token.
-         return new OAuthToken(tokenRequest.execute().getAccessToken());
+// ...
+try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext,
+   // An implementation of "OAuth2Provider" is used to provide an auth0 access token:
+   (auth0session) -> {
+      // Request an access token from the Auth0 authorization provider:
+      AuthAPI auth = new AuthAPI(
+         "URL of the authority to request authorization from.",
+         "The ID of the client to authorize",
+         "The client secret"
+      );
+      TokenRequest tokenRequest = auth.requestToken("The Audience to aquire the token for.");
+      try {
+         // Create and return the OAuth2 access Token.
+         return new OAuth2Token(tokenRequest.execute().getAccessToken());
+      } catch (Auth0Exception ex) {
+         // Occurring exceptions can and should be wrapped as AuthResultExceptions.
+         throw new AuthResultException(ex);
       }
-   );
-   ...
-} catch (ResultException e) {
-   ...
+   })) {
+      //...
 }
 ```
 
