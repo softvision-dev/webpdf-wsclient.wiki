@@ -1,6 +1,7 @@
 Previous examples - in this wiki - assumed a webPDF server, that allowed anonymous user logins (AnonymousAuthProvider) - meaning the server grants access to unauthenticated (unknown) users. Depending on you server configuration anonymous logins may be disallowed.
 
-Should the server require a [login via username and password](https://portal.webpdf.de/webPDF/help/doc/en/configuration/configuration_files/configuration_user.html), you should provide a "UserAuthProvider".
+Should the server require a [login via username and password](https://portal.webpdf.de/webPDF/help/doc/en/configuration/configuration_files/configuration_user.html), you should provide a "UserAuthProvider" to your
+session.
 
 The usage is identical for REST and SOAP - hence only a REST usage example shall be provided:
 
