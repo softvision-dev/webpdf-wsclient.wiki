@@ -26,7 +26,7 @@ It is no longer allowed to set/alter the _TLSContext_ or _ProxyConfiguration_ of
 The _WebserviceProtocol_ and the required server URL did not change and the _ProxyConfiguration_ is exactly the same as in prior version, but the _TLSContext_ changed.
 
 ### [TLSContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSContext.java):
-Previously you will probably have used setters like this:
+Previously you will probably have used setters like these:
 ```java
 TLSContext tlsContext = new TLSContext();
 tlsContext.setAllowSelfSigned(selfSigned);
