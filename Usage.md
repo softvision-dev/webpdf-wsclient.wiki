@@ -17,11 +17,10 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(context, 
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
 
-   // Upload the source file to the Server and receive a reference to the document
-   // and make the source document known to the prepared webservice call
-   session.getDocumentManager().uploadDocument(new File("./files/lorem-ipsum.docx"));
+   // Upload the source file to the Server and receive a reference to the document.
+   RestDocument restDocument = session.getDocumentManager().uploadDocument(new File("./files/lorem-ipsum.docx"));
    // Or use the shortcut
-   session.uploadDocument(new File("./files/lorem-ipsum.docx"));
+   RestDocument restDocument = session.uploadDocument(new File("./files/lorem-ipsum.docx"));
 
    // Parameterize the webservice call
    webService.getOperationParameters().setPages("1-4");
@@ -35,7 +34,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(context, 
    convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
 
    // Execute the webservice call and receive a reference to the result document
-   RestDocument resultDocument = webService.process();
+   RestDocument resultDocument = webService.process(restDocument);
 
    // Download the result document to your local file system
    File target = new File("./result/converter_rest.pdf");
