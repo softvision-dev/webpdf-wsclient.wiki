@@ -21,4 +21,4 @@ A _"ServerResultException"_ describes a fail state of the webPDF server itself. 
 
 ### AuthResultException
 wsclient 9.0.0 introduced the ability to use custom TokenProviders for [OAuth2](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2) authorization. You have to provide some implementation of such an [OAuth2Provider](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/auth/OAuth2Provider.java) and in doing so, you may encounter and rethrow any number of custom Exceptions.\
-A _"TokenProviderResultException"_ is a subtype of a ResultException that wraps those exceptions and stores the actual exception as it´s cause.
+A _"AuthResultException"_ is a subtype of a ResultException that wraps those exceptions and stores the actual exception as it´s cause.
