@@ -33,10 +33,11 @@ tlsContext.setAllowSelfSigned(selfSigned);
 tlsContext.setTrustStore(keystoreFile, "");
 ```
 
-Which is no longer valid. The _TLSContext_ does no longer allow to iteratively set the different parameters, instead it comes with a number of overloaded constructors, that limit and define the possible, valid combinations of parameters:
+The _TLSContext_ no longer allows to iteratively set the different parameters, instead it comes with a number of overloaded constructors, that limit and define the possible, valid combinations:
 ```java
 TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, trustStore, trustStorePassword);
 tlsContext = new TLSContext(tlsProtocol, allowSelfSigned));
+// etc.
 ```
 The parameters itself have remained the same, but it shall be mentioned, that [TLSProtocol](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSProtocol.java) now supports TLSv1.3
 
