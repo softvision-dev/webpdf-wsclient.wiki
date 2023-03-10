@@ -48,6 +48,19 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(context, 
 }
 ```
 
+Currently only the UrlConverter webservice does not require a source document, you can use the
+unparameterized "process" method to execute it:
+```java
+// ...
+try (RestSession<RestDocument> session = SessionFactory.createInstance(context, authProvider)) {
+   UrlConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
+   // ...
+   RestDocument resultDocument = webService.process();
+}
+// ...
+```
+
+
 ### Usage via SOAP
 ```java
 // Prepare the session´s context (Each new Session should receive a fresh SessionContext instance.)
@@ -84,4 +97,17 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, 
 } catch (ResultException e) {
    // Handle the exception as you see fit.
 }
-``` 
+```
+
+Currently only the UrlConverter webservice does not require a source document, you can use the
+unparameterized "process" method to execute it:
+```java
+// ...
+try (SoapSession<SoapDocument> session = SessionFactory.createInstance(context, authProvider)) {
+   UrlConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
+   // ...
+   try (SoapDocument resultDocument = webService.process()) {
+      // Remember, to always close SoapDocuments.
+   }
+}
+```
