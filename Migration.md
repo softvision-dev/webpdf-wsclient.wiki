@@ -16,7 +16,7 @@ try (SomeSessionType<SOME_DOCUMENT_TYPE> session = SessionFactory.createInstance
 ```
 
 ## [SessionContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/SessionContext.java):
-The _SessionContext_ bundles the configuration of the _WebServiceProtocol_ server URL, _TLSContext_ and _ProxyConfiguration_ to a common object:
+The _SessionContext_ bundles the configuration of the _WebServiceProtocol_, server URL, _TLSContext_ and _ProxyConfiguration_ to a common object:
 ```java
 SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,"https://localhost:8043/webPDF/")
    .setTlsContext(new TLSContext(TLSProtocol.TLSV1_3, true, new File("AKeystore.file"), "keystorePassword"))
