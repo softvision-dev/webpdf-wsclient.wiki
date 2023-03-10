@@ -20,12 +20,12 @@ String keystorePassword = "keystorePassword";
 TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, keystore, keystorePassword);
 
 // The SessionContext allows to set advanced options via chainable setters.
+// Make sure, that the provided port (in this example port 8443) actually has been set up as a secure HTTPS port for
+// your webPDF server.
 SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST, new URL("https://localhost:8443/webPDF"))
       .setTlsContext(tlsContext);
 
 // Next create the Session via the "SessionFactory".
-// Make sure, that the provided port (in this example port 8443) actually has been set up as a secure HTTPS port for
-// your webPDF server.
 // Also be aware: If no "AuthProvider" is selected in the "createInstance" Method, this will default to
 // the "AnonymousAuthProvider".
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext) {
