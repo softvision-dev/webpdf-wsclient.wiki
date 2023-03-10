@@ -68,8 +68,8 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
          throw new AuthResultException(ex);
       }
    })) {
-      //...
+      // ...
 }
 ```
 
-The webPDF server can not automatically refresh such access tokens and your implementation of OAuth2Provider is also required to recognize the necessity and provide the means to refresh the tokens.
+Neither the webPDF server nor the wsclient library automatically refresh such access tokens and your implementation of OAuth2Provider is also required to recognize the necessity and provide the means to do this.
