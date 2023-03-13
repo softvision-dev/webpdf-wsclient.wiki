@@ -161,7 +161,7 @@ New shortcuts to special parameter segments have been added to the [WebService](
 The new webservice independent settings and profiles can be requested via _"getSettings()"_ at any _WebService_ instance.
 
 ## Why REST is preferable:
-Finally this guide shall close with a recommendation: Switch to the REST interface if you are free to do so.
+Finally this guide shall close with a recommendation: Switch to the REST interface, if you are free to do so.
 
 REST already is providing more advanced and extended options, webservices and interfaces.
 
