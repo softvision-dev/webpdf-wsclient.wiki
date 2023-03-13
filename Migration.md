@@ -142,6 +142,6 @@ Finally this guide shall be closed with a recommendation: Switch to the REST int
 REST currently already is providing more advanced options, webservices and interfaces than SOAP.
 
 REST also provides access to the webPDF _"DocumentManager"_ and document history - both features which are already integrated in the new REST client and never will be available for SOAP.
-You can also find a placeholder for the "AdministrationManager", which will allow access to the webPDF 9.0.0 administration API in the future.
+You can also find a placeholder for the _"AdministrationManager"_, which will allow access to the webPDF 9.0.0 administration API in the future.
 
 And further REST exclusive features can be expected in the future. It is highly recommended to switch to REST for your client implementation, to have those features available should you need them.
