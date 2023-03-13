@@ -40,7 +40,7 @@ TLSContext tlsContext = new TLSContext(tlsProtocol, allowSelfSigned, trustStore,
 tlsContext = new TLSContext(tlsProtocol, allowSelfSigned));
 // etc.
 ```
-The parameters itself have remained the same, but it shall be mentioned, that [TLSProtocol](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSProtocol.java) now supports TLSv1.3
+The parameters have remained the same, but it shall be mentioned, that [TLSProtocol](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSProtocol.java) now supports TLSv1.3
 
 ## [AuthProvider](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/auth/AuthProvider.java):
 In previous versions you had to set credentials for your session.
