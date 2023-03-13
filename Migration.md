@@ -131,7 +131,7 @@ convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
 ## executing the Webservice call / process:
 As already stated - to execute a webservice call you now need to provide the source document as a parameter to the _process_ method:
 ```java
-SomeDocumentType target = session.process(sourceDocument);
+SomeDocumentType target = webservice.process(sourceDocument);
 ```
 For REST webservice calls, this is some "_RestDocument_" handle of a previously uploaded document.
 For SOAP this is a "_SoapWebserviceDocument_" you instantiated.
