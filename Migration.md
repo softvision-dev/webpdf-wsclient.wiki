@@ -161,11 +161,11 @@ New shortcuts to special parameter segments have been added to the [WebService](
 The new webservice indepent settings and profiles can be requested via _"getSettings()"_ at any _WebService_ instance.
 
 ## Why REST is preferable:
-Finally this guide shall be closed with a recommendation: Switch to the REST interface if you are able to.
+Finally this guide shall be closed with a recommendation: Switch to the REST interface if you are free to do so.
 
-REST is providing more advanced and extended options, webservices and interfaces.
+REST already is providing more advanced and extended options, webservices and interfaces.
 
 For example REST provides access to the webPDF _"DocumentManager"_ and the document history - both features which are already integrated in the new REST wsclient and never will be available for SOAP.
-You can also find a placeholder for the _"AdministrationManager"_, which will allow access to the webPDF 9.0.0 administration API.
+You can also find a placeholder for the _"AdministrationManager"_, which will allow access to the webPDF 9.0.0 server administration API.
 
-Further REST exclusive features can be expected in the future, so it is highly recommended to switch to REST for your client implementation, to have those features available should you need them.
+Further REST exclusive features can be expected in the future. It is highly recommended to switch to the REST API for your client implementation, to have those features available should you ever need them.
