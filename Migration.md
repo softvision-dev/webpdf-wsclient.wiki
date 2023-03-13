@@ -102,6 +102,7 @@ SoapDocument soapDocument = new SoapWebserviceDocument(inputStream);
 ## Parameterization:
 The logic of parameterizing your webservice has remained exactly the same for SOAP sessions:
 ```java
+// SOAP:
 webService.getOperationParameters().setPages("1-4");
 webService.getOperationParameters().setEmbedFonts(true);
 
@@ -115,6 +116,7 @@ convertPdfa.setErrorReport(PdfaErrorReportType.MESSAGE);
 
 With the only difference, that Rest now uses different (OpenAPI) based types found in package _"net.webpdf.wsclient.openapi.*"_ for which only the generation method differs, while the content is (mostly) identical to SOAP.
 ```java
+// REST:
 webService.getOperationParameters().setPages("1-4");
 webService.getOperationParameters().setEmbedFonts(true);
 
