@@ -24,7 +24,7 @@ SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,"http
    .setProxy(new ProxyConfiguration("localhost", 8888));
 ```
 It is no longer allowed to set/alter the _TLSContext_ or _ProxyConfiguration_ of a running _Session_, instead both must be known when the session is initialized.
-The _WebserviceProtocol_, the required server URL and the _ProxyConfiguration_ is exactly the same as in prior version, but the _TLSContext_ changed.
+The _WebserviceProtocol_, the required server URL and the _ProxyConfiguration_ are exactly the same as in prior version, but the _TLSContext_ changed.
 
 ### [TLSContext](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSContext.java):
 Previously you will probably have used setters like these:
