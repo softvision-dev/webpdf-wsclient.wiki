@@ -42,5 +42,106 @@ tlsContext = new TLSContext(tlsProtocol, allowSelfSigned));
 The parameters itself have remained the same, but it shall be mentioned, that [TLSProtocol](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/connection/https/TLSProtocol.java) now supports TLSv1.3
 
 ## [AuthProvider](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/auth/AuthProvider.java):
+In previous versions you had to set credentials for your session.
+```java
+session.setCredentials(credentials);
+```
+In wsclient version 9.0.0 you instead set an _AuthProvider_ during the session creation:
+```java
+try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext,
+   new UserAuthProvider(
+      testServer.getLocalUser(), testServer.getLocalPassword())
+)) {
+```
+You find the _AuthProviders_ described here: [User-Authentication](https://github.com/softvision-dev/webpdf-wsclient/wiki/user-authentication).
+And especially the new _OAuth2Providers_ here: [OAuth2-Authorization](https://github.com/softvision-dev/webpdf-wsclient/wiki/OAuth2).
+The old "Credentials" based logic does no longer exist and the setters have been removed.
 
- # work in progress
+### REST login:
+After establishing a REST session you would have to login in previous versions:
+```java
+session.login();
+```
+This call has been removed and is no longer required. The selected AuthProvider shall organize the session authorization/authentication. Should an authentication be required at all. (i.e. OAuth2 tokens already provide authorization and don´t require authentication.)
+
+## [Webservice API](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/webservice/WebService.java):
+The "WebserviceFactory" itself does still exist and it´s parameters and methods did not change. The following call is still valid:
+```java
+WebServiceFactory.createInstance(session, WebServiceType.CONVERTER);
+```
+Alternatively you can now also use a session based shortcut for the webservice interface creation:
+```java
+session.createWSInstance(WebServiceType.CONVERTER);
+```
+However, Both statements above are correct and have identical results.
+
+### Setting the SourceDocument:
+After having created your session and webservice interface, you would most likely set a source document now:
+```java
+webService.setDocument(sourceDocument);
+```
+This setter has been removed, instead you now pass the sourceDocument (_SoapDocument_/_RestDocument_) to the _process(sourceDocument)_ method directly 
+
+### REST Document upload:
+For REST you still have to upload your documents to the server using the _DocumentManager_:
+```java
+session.getDocumentManager().uploadDocument(inputstream, resourceName);
+```
+Alternatively via the new shortcut:
+```java
+uploadDocument
+```
+
+### SOAP Document creation:
+SOAP documents no longer require to set the output target during initialization:
+```java
+SoapDocument soapDocument = new SoapWebserviceDocument(inputStream);
+```
+
+## Parameterization:
+The logic of parameterizing your webservice has remained exactly the same for SOAP sessions:
+```java
+RotateType rotateType = new RotateType();
+rotateType.setPages("1-5");
+rotateType.setDegrees(90);
+webService.getOperationParameters().add(rotateType);
+```
+
+With the only difference, that Rest now uses different (OpenAPI) based types found in package _"net.webpdf.wsclient.openapi.*"_ for which only the generation method differs, while the content is identical to SOAP.
+
+## executing the Webservice call / process:
+As already stated - to execute a webservice call you now need to provide the document as a parameter to the _process_ method:
+```java
+SomeDocumentType target = session.process(sourceDocument);
+```
+
+In case a webservice does not require a source document (currently this is only valid for the _URL_CONVERTER_), you can call the parameterless _process()_ method.
+
+## Handling the result document:
+For SOAP you can use the _writeResult_ methods to write your resulting document to a file or Outputstream:
+```java
+soapDocument.writeResult(targetFile);
+```
+For REST you can either download the document via the DocumentManager:
+```java
+session.getDocumentManager().downloadDocument(document, outputStream);
+```
+Or use the new shortcut:
+```java
+restDocument.downloadDocument(fileOutputStream);
+```
+
+## Access to new and old additional parameter structures:
+New shortcuts to special parameter segments have been added to the [WebService](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/webservice/WebService.java) interface. You can now directly call _"getPassword()"_ and _"getBilling()"_ at you _WebService_ instance, without having to search the OperationData yourself.
+
+The new webservice indepent settings and profiles can be requested vai _"getSettings()"_ at any webservice instance.
+
+## Why REST is preferable:
+Finally this guide shall be closed with a recommendation: Switch to the REST interface if you are able to.
+
+REST currently already is providing more advanced options, webservices and interfaces than SOAP.
+
+REST also provides access to the webPDF _"DocumentManager"_ and document history - both features which are already integrated in the new REST client and never will be available for SOAP.
+You can also find a placeholder for the "AdministrationManager", which will allow access to the webPDF 9.0.0 administration API in the future.
+
+And further REST exclusive features can be expected in the future. It is highly recommended to switch to REST for your client implementation, to have those features available should you need them.
