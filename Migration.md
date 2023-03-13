@@ -1,6 +1,7 @@
 Version 9.0.0 redesigned, restructured and renamed many methods, classes and packages of this library, you should be aware of those changes before migrating.
 
-Let´s discuss those changes, in the order you will most likely encounter them in your implementation:
+Let´s discuss those changes, in the order you will most likely encounter them in your implementation.
+(For a complete implementation example, please have a look at [Usage](https://github.com/softvision-dev/webpdf-wsclient/wiki/Usage).)
 
 ## [SessionFactory](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/session/SessionFactory.java):
 You will most likely start with a line, that should look something like this:
@@ -89,7 +90,7 @@ session.getDocumentManager().uploadDocument(inputstream, resourceName);
 ```
 Alternatively via the new shortcut:
 ```java
-uploadDocument
+session.uploadDocument(inputstream, resourceName);
 ```
 
 ### SOAP Document creation:
@@ -128,7 +129,7 @@ session.getDocumentManager().downloadDocument(document, outputStream);
 ```
 Or use the new shortcut:
 ```java
-restDocument.downloadDocument(fileOutputStream);
+restDocument.downloadDocument(outputStream);
 ```
 
 ## Access to new and old additional parameter structures:
