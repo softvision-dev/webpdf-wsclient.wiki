@@ -102,13 +102,29 @@ SoapDocument soapDocument = new SoapWebserviceDocument(inputStream);
 ## Parameterization:
 The logic of parameterizing your webservice has remained exactly the same for SOAP sessions:
 ```java
-RotateType rotateType = new RotateType();
-rotateType.setPages("1-5");
-rotateType.setDegrees(90);
-webService.getOperationParameters().add(rotateType);
+webService.getOperationParameters().setPages("1-4");
+webService.getOperationParameters().setEmbedFonts(true);
+
+PdfaType pdfa = new PdfaType();
+webService.getOperationParameters().setPdfa(pdfa);
+PdfaType.Convert convertPdfa = new PdfaType.Convert();
+pdfa.setConvert(convertPdfa);
+convertPdfa.setLevel(PdfaLevelType.LEVEL_3B);
+convertPdfa.setErrorReport(PdfaErrorReportType.MESSAGE);
 ```
 
-With the only difference, that Rest now uses different (OpenAPI) based types found in package _"net.webpdf.wsclient.openapi.*"_ for which only the generation method differs, while the content is identical to SOAP.
+With the only difference, that Rest now uses different (OpenAPI) based types found in package _"net.webpdf.wsclient.openapi.*"_ for which only the generation method differs, while the content is (mostly) identical to SOAP.
+```java
+webService.getOperationParameters().setPages("1-4");
+webService.getOperationParameters().setEmbedFonts(true);
+
+OperationPdfa pdfa = new OperationPdfa();
+webService.getOperationParameters().setPdfa(pdfa);
+OperationConvertPdfa convertPdfa = new OperationConvertPdfa();
+pdfa.setConvert(convertPdfa);
+convertPdfa.setLevel(OperationConvertPdfa.LevelEnum._3B);
+convertPdfa.setErrorReport(OperationConvertPdfa.ErrorReportEnum.MESSAGE);
+```
 
 ## executing the Webservice call / process:
 As already stated - to execute a webservice call you now need to provide the source document as a parameter to the _process_ method:
