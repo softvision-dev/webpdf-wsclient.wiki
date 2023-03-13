@@ -152,6 +152,9 @@ Or use the new shortcut:
 restDocument.downloadDocument(outputStream);
 ```
 
+### Closing SOAP documents:
+In examples of previous wsclient versions we never explicitly mentioned this, but our examples used try-with-resources statements, implicitly implying it. It shall now be stated clearly: You should always close created _SoapDocuments_ when you are finished. You might risk resource leaks of the underlying data handlers, should you not close them.
+
 ## Access to new and old additional parameter structures:
 New shortcuts to special parameter segments have been added to the [WebService](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/webservice/WebService.java) interface. You can now directly call _"getPassword()"_ and _"getBilling()"_ at you _WebService_ instance, without having to search the OperationData yourself.
 
