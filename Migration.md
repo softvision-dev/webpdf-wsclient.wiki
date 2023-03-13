@@ -111,12 +111,14 @@ webService.getOperationParameters().add(rotateType);
 With the only difference, that Rest now uses different (OpenAPI) based types found in package _"net.webpdf.wsclient.openapi.*"_ for which only the generation method differs, while the content is identical to SOAP.
 
 ## executing the Webservice call / process:
-As already stated - to execute a webservice call you now need to provide the document as a parameter to the _process_ method:
+As already stated - to execute a webservice call you now need to provide the source document as a parameter to the _process_ method:
 ```java
 SomeDocumentType target = session.process(sourceDocument);
 ```
+For REST webservice calls, this is some "_RestDocument_" handle of a previously uploaded document.
+For SOAP this is a "_SoapWebserviceDocument_" you instantiated.
 
-In case a webservice does not require a source document (currently this is only valid for the _URL_CONVERTER_), you can call the parameterless _process()_ method.
+In case a webservice does not require a source document (currently this is only valid for the _URL_CONVERTER_), you should call the parameterless _process()_ method.
 
 ## Handling the result document:
 For SOAP you can use the _writeResult_ methods to write your resulting document to a file or Outputstream:
