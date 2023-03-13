@@ -63,7 +63,7 @@ After establishing a REST session you would have to login in previous versions:
 ```java
 session.login();
 ```
-This call has been removed and is no longer required. The selected AuthProvider shall organize the session authorization/authentication. Should an authentication be required at all. (i.e. OAuth2 tokens already provide authorization and don´t require authentication.)
+This call has been removed and is no longer required. The selected AuthProvider shall organize the session authorization/authentication - Should an authentication be required at all. (i.e. OAuth2 JWT tokens already provide authorization and don´t require authentication.)
 
 ## [Webservice API](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/webservice/WebService.java):
 The "WebserviceFactory" itself does still exist and it´s parameters and methods did not change. The following call is still valid:
