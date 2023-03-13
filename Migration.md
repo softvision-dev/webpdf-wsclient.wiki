@@ -158,7 +158,7 @@ In examples of previous wsclient versions we never explicitly mentioned this, bu
 ## Access to new and old additional parameter structures:
 New shortcuts to special parameter segments have been added to the [WebService](https://github.com/softvision-dev/webpdf-wsclient/blob/master/src/main/java/net/webpdf/wsclient/webservice/WebService.java) interface. You can now directly call _"getPassword()"_ and _"getBilling()"_ at you _WebService_ instance, without having to search the OperationData yourself.
 
-The new webservice indepent settings and profiles can be requested via _"getSettings()"_ at any _WebService_ instance.
+The new webservice independent settings and profiles can be requested via _"getSettings()"_ at any _WebService_ instance.
 
 ## Why REST is preferable:
 Finally this guide shall be closed with a recommendation: Switch to the REST interface if you are free to do so.
