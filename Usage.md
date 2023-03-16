@@ -15,7 +15,7 @@ AuthProvider authProvider = new AnonymousAuthProvider();
 // Prepare the session by selecting the webPDF REST interface
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
+   ConverterRestWebService<RestDocument> webService = session.createWebServiceInstance(WebServiceType.CONVERTER);
 
    // Upload the source file to the Server and receive a reference to the document.
    RestDocument restDocument = session.getDocumentManager().uploadDocument(new File("./files/lorem-ipsum.docx"));
@@ -53,7 +53,7 @@ unparameterized "process" method to execute it:
 ```java
 // ...
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
-   UrlConverterRestWebService<RestDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
+   UrlConverterRestWebService<RestDocument> webService = session.createWebServiceInstance(WebServiceType.URLCONVERTER);
    // ...
    RestDocument resultDocument = webService.process();
 }
@@ -72,7 +72,7 @@ AuthProvider authProvider = new AnonymousAuthProvider();
 // Prepare the session by selecting the webPDF SOAP interface
 try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
-   ConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.CONVERTER);
+   ConverterWebService<SoapDocument> webService = session.createWebServiceInstance(WebServiceType.CONVERTER);
 
    // Parameterize the webservice call
    webService.getOperationParameters().setPages("1-4");
@@ -105,7 +105,7 @@ unparameterized "process" method to execute it:
 ```java
 // ...
 try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
-   UrlConverterWebService<SoapDocument> webService = session.createWSInstance(WebServiceType.URLCONVERTER);
+   UrlConverterWebService<SoapDocument> webService = session.createWebServiceInstance(WebServiceType.URLCONVERTER);
    // ...
    try (SoapDocument resultDocument = webService.process()) {
       // SoapDocuments should always be closed - it is recommended to wrap SoapDocuments in
