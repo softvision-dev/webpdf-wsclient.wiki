@@ -5,7 +5,7 @@ try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionCo
    ...
 } catch (ResultException e) {
   String msg = ex.getMessage();
-  Error error = ex.getWsclientError();
+  Error error = ex.getClientError();
   int errorCode = ex.getErrorCode();
   Throwable cause = ex.getCause();
 }
