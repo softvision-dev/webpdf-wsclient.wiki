@@ -72,7 +72,7 @@ WebServiceFactory.createInstance(session, WebServiceType.CONVERTER);
 ```
 Alternatively you can now also use a session based shortcut for the webservice interface creation:
 ```java
-session.createWSInstance(WebServiceType.CONVERTER);
+session.createWebServiceInstance(WebServiceType.CONVERTER);
 ```
 However, Both statements above are correct and have identical results.
 
