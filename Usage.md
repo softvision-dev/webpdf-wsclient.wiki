@@ -114,3 +114,6 @@ try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionCo
 }
 // ...
 ```
+
+### Further usage examples
+You can find further examples [here](https://github.com/softvision-dev/webpdf-wsclient/tree/master/examples/src/main/java/net/webpdf/examples).
