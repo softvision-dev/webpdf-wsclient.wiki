@@ -13,6 +13,8 @@ SessionContext sessionContext = new SessionContext(WebServiceProtocol.REST,
 AuthProvider authProvider = new AnonymousAuthProvider();
 
 // Prepare the session by selecting the webPDF REST interface
+// Be aware: The session should be closed at the end, which will cause the logout and termination of the session.
+// In this example this is done using a "try-with-resources" statement.
 try (RestSession<RestDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterRestWebService<RestDocument> webService = session.createWebServiceInstance(WebServiceType.CONVERTER);
@@ -70,6 +72,8 @@ SessionContext sessionContext = new SessionContext(WebServiceProtocol.SOAP,
 AuthProvider authProvider = new AnonymousAuthProvider();
 
 // Prepare the session by selecting the webPDF SOAP interface
+// Be aware: The session should be closed at the end, which will cause the logout and termination of the session.
+// In this example this is done using a "try-with-resources" statement.
 try (SoapSession<SoapDocument> session = SessionFactory.createInstance(sessionContext, authProvider)) {
    // Prepare a webservice call for a webPDF webservice (CONVERTER in this example)
    ConverterWebService<SoapDocument> webService = session.createWebServiceInstance(WebServiceType.CONVERTER);
