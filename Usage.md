@@ -1,6 +1,6 @@
 The webPDF server provides a broad palette of webservices and parameters - too many to describe the interface for each of them here.
-But you can find a description of all [webservices](https://portal.webpdf.de/webPDF/help/doc/en/programming/webservice_general.html) in our user manual.
-You might find our [parameter documentation](https://portal.webpdf.de/webPDF/help/doc/en/openapi.html#tag/converter) helpful as well. 
+But you can find a description of all [webservices](https://docs.webpdf.de/docs/webservices/general/) in our user manual.
+You might find our [parameter documentation](https://docs.webpdf.de/docs/restapi) helpful as well. 
 
 The following are basic usage examples that call the "Converter" webservice of a webPDF server via SOAP and REST:
 
